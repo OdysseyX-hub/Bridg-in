@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Espace Client - BRIDG'IN SOLUTIONS</title>
+    <meta name="description" content="Accédez à votre espace client BRIDG'IN SOLUTIONS - Suivez vos formations, téléchargez vos ressources et communiquez avec vos formateurs.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: var(--light-gray);
+            color: var(--primary-blue);
+        }
+        
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .dashboard-content {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-banner h2 {
+            margin: 0 0 10px 0;
+        }
+        
+        .welcome-banner p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+        
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.8rem;
+        }
+        
+        .stat-card p {
+            margin: 0;
+            color: var(--secondary-gray);
+        }
+        
+        .dashboard-section {
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-section h3 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .training-list {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .training-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+        
+        .training-item:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .training-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--border-radius);
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+        }
+        
+        .training-info {
+            flex: 1;
+        }
+        
+        .training-info h4 {
+            margin: 0 0 5px 0;
+        }
+        
+        .training-info p {
+            margin: 0;
+            color: var(--secondary-gray);
+            font-size: 0.9rem;
+        }
+        
+        .training-progress {
+            width: 150px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-green);
+        }
+        
+        .resource-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .resource-item {
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-item:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .resource-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+        
+        .resource-item h4 {
+            margin: 0 0 10px 0;
+            font-size: 1rem;
+        }
+        
+        .message-list {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .message-item {
+            display: flex;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+        
+        .message-item:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .message-item.unread {
+            background-color: rgba(66, 153, 225, 0.05);
+            border-left: 3px solid var(--primary-blue);
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+        
+        .message-content {
+            flex: 1;
+        }
+        
+        .message-content h4 {
+            margin: 0 0 5px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .message-content h4 span {
+            font-weight: normal;
+            font-size: 0.8rem;
+            color: var(--secondary-gray);
+        }
+        
+        .message-content p {
+            margin: 0;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+        
+        .personality-test-card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .personality-test-card h3 {
+            margin: 0 0 15px 0;
+        }
+        
+        .personality-test-card p {
+            margin: 0 0 20px 0;
+            opacity: 0.9;
+        }
+        
+        .btn-white {
+            background-color: white;
+            color: var(--primary-blue);
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calendar-widget {
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 15px;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            padding: 5px 0;
+            font-size: 0.8rem;
+            color: var(--secondary-gray);
+        }
+        
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .calendar-day:hover {
+            background-color: var(--border-color);
+        }
+        
+        .calendar-day.today {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .calendar-day.has-event {
+            position: relative;
+        }
+        
+        .calendar-day.has-event::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: var(--primary-green);
+        }
+        
+        .upcoming-events {
+            margin-top: 20px;
+        }
+        
+        .event-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .event-item:last-child {
+            border-bottom: none;
+        }
+        
+        .event-date {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--border-radius);
+            background-color: var(--primary-blue);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .event-date .day {
+            font-size: 1.2rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+        
+        .event-info h4 {
+            margin: 0 0 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        .event-info p {
+            margin: 0;
+            color: var(--secondary-gray);
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-avatar {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+               <div class="logo">
+                    <img src="./image/logo bridgin.png" alt="BRIDG'IN SOLUTIONS" class="logo-img">
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Accueil</a></li>
+                    <li><a href="formation.html" class="nav-link">Formations</a></li>
+                    <li><a href="conseil.html" class="nav-link">Conseil</a></li>
+                    <li><a href="dynamique.html" class="nav-link">Dynamique d'équipe</a></li>
+                    <li><a href="experience.html" class="nav-link">Expérience</a></li>
+                    <li><a href="apropos.html" class="nav-link">À Propos</a></li>
+                    <li><a href="ressources.html" class="nav-link">Ressources</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="client.html" class="nav-link active">Mon espace</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section Espace Client -->
+    <section class="section">
+        <div class="container">
+            <div class="dashboard-container">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div class="user-avatar" style="margin: 0 auto 10px;">JL</div>
+                        <h3 style="margin: 0;">Jessy Laresca</h3>
+                        <p style="margin: 0; color: var(--secondary-gray); font-size: 0.9rem;">KL_jessy4@email.com</p>
+                    </div>
+                    
+                    <ul class="sidebar-menu">
+                        <li><a href="#dashboard" class="active"><i class="fas fa-home"></i> Tableau de bord</a></li>
+                        <li><a href="#trainings"><i class="fas fa-graduation-cap"></i> Mes formations</a></li>
+                        <li><a href="#resources"><i class="fas fa-download"></i> Mes ressources</a></li>
+                        <li><a href="#progress"><i class="fas fa-chart-line"></i> Mon suivi</a></li>
+                        <li><a href="#messages"><i class="fas fa-comments"></i> Messagerie</a></li>
+                        <li><a href="#calendar"><i class="fas fa-calendar-alt"></i> Mon agenda</a></li>
+                        <li><a href="#profile"><i class="fas fa-user-cog"></i> Mon profil</a></li>
+                        <li><a href="#personality-test"><i class="fas fa-brain"></i> Test de personnalité</a></li>
+                        <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contenu principal -->
+                <div class="dashboard-content">
+                    <!-- Bannière d'accueil -->
+                    <div class="welcome-banner">
+                        <div>
+                            <h2>Bienvenue, Jessy !</h2>
+                            <p>Voici un résumé de votre activité et de vos formations en cours.</p>
+                        </div>
+                        <div class="user-avatar">JL</div>
+                    </div>
+                    
+                    <!-- Carte Test de personnalité -->
+                    <div class="personality-test-card" id="personality-test">
+                        <h3><i class="fas fa-brain" style="margin-right: 10px;"></i> Découvrez votre profil de personnalité</h3>
+                        <p>Complétez notre test pour mieux comprendre vos forces et axes d'amélioration.</p>
+                        <a href="formulaire_test.html" class="btn-white" id="start-personality-test">Commencer le test</a>
+                    </div>
+                
+                    <!-- Statistiques -->
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-graduation-cap" style="color: var(--primary-green);"></i>
+                            <h3>3</h3>
+                            <p>Formations en cours</p>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle" style="color: var(--primary-blue);"></i>
+                            <h3>5</h3>
+                            <p>Formations terminées</p>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i class="fas fa-certificate" style="color: var(--primary-green);"></i>
+                            <h3>4</h3>
+                            <p>Certificats obtenus</p>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i class="fas fa-clock" style="color: var(--primary-blue);"></i>
+                            <h3>42h</h3>
+                            <p>Temps de formation</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Formations en cours -->
+                    <div class="dashboard-section" id="trainings">
+                        <h3>Mes formations en cours</h3>
+                        <div class="training-list">
+                            <div class="training-item">
+                                <div class="training-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="training-info">
+                                    <h4>Management & Leadership</h4>
+                                    <p>Début: 15 Juillet 2024 • Formateur: Dr. Yotcha</p>
+                                </div>
+                                <div class="training-progress">
+                                    <div>75%</div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 75%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="training-item">
+                                <div class="training-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div class="training-info">
+                                    <h4>Communication Efficace</h4>
+                                    <p>Début: 22 Juillet 2024 • Formateur: Mme Nicole</p>
+                                </div>
+                                <div class="training-progress">
+                                    <div>30%</div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 30%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="training-item">
+                                <div class="training-icon">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <div class="training-info">
+                                    <h4>Gestion de Projet</h4>
+                                    <p>Début: 5 Août 2024 • Formateur: M. Dumfries</p>
+                                </div>
+                                <div class="training-progress">
+                                    <div>10%</div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 10%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Ressources récentes -->
+                    <div class="dashboard-section" id="resources">
+                        <h3>Ressources récentes</h3>
+                        <div class="resource-list">
+                            <div class="resource-item">
+                                <div class="resource-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <h4>Guide Leadership</h4>
+                                <a href="#" class="btn btn-outline btn-small">Télécharger</a>
+                            </div>
+                            
+                            <div class="resource-item">
+                                <div class="resource-icon">
+                                    <i class="fas fa-file-video"></i>
+                                </div>
+                                <h4>Webinar Communication</h4>
+                                <a href="#" class="btn btn-outline btn-small">Voir</a>
+                            </div>
+                            
+                            <div class="resource-item">
+                                <div class="resource-icon">
+                                    <i class="fas fa-file-excel"></i>
+                                </div>
+                                <h4>Template Gestion Projet</h4>
+                                <a href="#" class="btn btn-outline btn-small">Télécharger</a>
+                            </div>
+                            
+                            <div class="resource-item">
+                                <div class="resource-icon">
+                                    <i class="fas fa-file-powerpoint"></i>
+                                </div>
+                                <h4>Présentation Techniques</h4>
+                                <a href="#" class="btn btn-outline btn-small">Télécharger</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages récents -->
+                    <div class="dashboard-section" id="messages">
+                        <h3>Messages récents</h3>
+                        <div class="message-list">
+                            <div class="message-item unread">
+                                <div class="message-avatar">DY</div>
+                                <div class="message-content">
+                                    <h4>Dr. Yotcha <span>Il y a 2h</span></h4>
+                                    <p>Bonjour Jessy, merci pour votre participation active à la session d'hier. Les exercices que vous avez rendus sont excellents.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="message-item">
+                                <div class="message-avatar">SY</div>
+                                <div class="message-content">
+                                    <h4>Support <span>Hier</span></h4>
+                                    <p>Votre demande a été traitée. N'hésitez pas si vous avez d'autres questions.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="message-item">
+                                <div class="message-avatar">MN</div>
+                                <div class="message-content">
+                                    <h4>Mme Nicole <span>2 jours</span></h4>
+                                    <p>N'oubliez pas de préparer le travail pratique pour notre prochaine session.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Agenda -->
+                    <div class="dashboard-section" id="calendar">
+                        <h3>Mon agenda</h3>
+                        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+                            <div class="calendar-widget">
+                                <div class="calendar-header">
+                                    <h4>Juillet 2024</h4>
+                                    <div>
+                                        <button class="btn btn-outline btn-small"><i class="fas fa-chevron-left"></i></button>
+                                        <button class="btn btn-outline btn-small"><i class="fas fa-chevron-right"></i></button>
+                                    </div>
+                                </div>
+                                <div class="calendar-grid">
+                                    <div class="calendar-day-header">Lun</div>
+                                    <div class="calendar-day-header">Mar</div>
+                                    <div class="calendar-day-header">Mer</div>
+                                    <div class="calendar-day-header">Jeu</div>
+                                    <div class="calendar-day-header">Ven</div>
+                                    <div class="calendar-day-header">Sam</div>
+                                    <div class="calendar-day-header">Dim</div>
+                                    
+                                    <!-- Jours du mois -->
+                                    <div class="calendar-day">1</div>
+                                    <div class="calendar-day">2</div>
+                                    <div class="calendar-day">3</div>
+                                    <div class="calendar-day">4</div>
+                                    <div class="calendar-day">5</div>
+                                    <div class="calendar-day">6</div>
+                                    <div class="calendar-day">7</div>
+                                    <div class="calendar-day">8</div>
+                                    <div class="calendar-day">9</div>
+                                    <div class="calendar-day">10</div>
+                                    <div class="calendar-day">11</div>
+                                    <div class="calendar-day">12</div>
+                                    <div class="calendar-day">13</div>
+                                    <div class="calendar-day">14</div>
+                                    <div class="calendar-day today has-event">15</div>
+                                    <div class="calendar-day">16</div>
+                                    <div class="calendar-day">17</div>
+                                    <div class="calendar-day">18</div>
+                                    <div class="calendar-day has-event">19</div>
+                                    <div class="calendar-day">20</div>
+                                    <div class="calendar-day">21</div>
+                                    <div class="calendar-day has-event">22</div>
+                                    <div class="calendar-day">23</div>
+                                    <div class="calendar-day">24</div>
+                                    <div class="calendar-day">25</div>
+                                    <div class="calendar-day">26</div>
+                                    <div class="calendar-day">27</div>
+                                    <div class="calendar-day">28</div>
+                                    <div class="calendar-day">29</div>
+                                    <div class="calendar-day">30</div>
+                                    <div class="calendar-day">31</div>
+                                </div>
+                            </div>
+                            
+                            <div class="upcoming-events">
+                                <h4>Événements à venir</h4>
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <span class="day">15</span>
+                                        <span>Juil</span>
+                                    </div>
+                                    <div class="event-info">
+                                        <h4>Management & Leadership</h4>
+                                        <p>09:00 - 12:00</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <span class="day">19</span>
+                                        <span>Juil</span>
+                                    </div>
+                                    <div class="event-info">
+                                        <h4>Atelier pratique</h4>
+                                        <p>14:00 - 16:00</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <span class="day">22</span>
+                                        <span>Juil</span>
+                                    </div>
+                                    <div class="event-info">
+                                        <h4>Communication Efficace</h4>
+                                        <p>09:00 - 12:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mon suivi -->
+                    <div class="dashboard-section" id="progress">
+                        <h3>Mon suivi</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                            <div class="card">
+                                <div class="card-content">
+                                    <h4 style="margin-bottom: 15px;">Progression globale</h4>
+                                    <div style="margin-bottom: 10px;">
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                            <span>Management & Leadership</span>
+                                            <span>75%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 75%;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="margin-bottom: 10px;">
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                            <span>Communication Efficace</span>
+                                            <span>30%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 30%;"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                            <span>Gestion de Projet</span>
+                                            <span>10%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 10%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-content">
+                                    <h4 style="margin-bottom: 15px;">Compétences développées</h4>
+                                    <div style="margin-bottom: 10px;">
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                            <span>Leadership</span>
+                                            <span>4/5</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 80%;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="margin-bottom: 10px;">
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                            <span>Communication</span>
+                                            <span>3/5</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 60%;"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                            <span>Gestion de projet</span>
+                                            <span>2/5</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 40%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mon profil -->
+                    <div class="dashboard-section" id="profile">
+                        <h3>Mon profil</h3>
+                        <div class="card">
+                            <div class="card-content">
+                                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px;">
+                                    <div style="text-align: center;">
+                                        <div class="user-avatar" style="width: 120px; height: 120px; font-size: 3rem; margin: 0 auto 15px;">JL</div>
+                                        <button class="btn btn-outline btn-small">Changer la photo</button>
+                                    </div>
+                                    
+                                    <div>
+                                        <form>
+                                            <div class="form-group">
+                                                <label class="form-label">Prénom</label>
+                                                <input type="text" class="form-input" value="Jessy">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Nom</label>
+                                                <input type="text" class="form-input" value="Keumeni">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Email</label>
+                                                <input type="email" class="form-input" value="KL_jessy4@email.com">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Téléphone</label>
+                                                <input type="tel" class="form-input" value="+237 6XX XXX XXX">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Entreprise</label>
+                                                <input type="text" class="form-input" value="Entreprise ABCD">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label">Fonction</label>
+                                                <input type="text" class="form-input" value="Chef de projet">
+                                            </div>
+                                            
+                                            <button type="submit" class="btn">Enregistrer les modifications</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo">
+                        <img src="./image/logo bridgin.png" alt="BRIDG'IN SOLUTIONS" class="logo-img">
+                    </div>
+                    <p style="color: #d1d5db; margin-bottom: 20px;">
+                        Notre ambition est votre réussite. Nous vous accompagnons dans le développement de vos compétences et la transformation de votre organisation.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="formation.html">Formations</a></li>
+                        <li><a href="conseil.html">Conseil</a></li>
+                        <li><a href="dynamique.html">Dynamique d'équipe</a></li>
+                        <li><a href="experience.html">Expérience apprenant</a></li>
+                        <li><a href="apropos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Espace client</h3>
+                    <ul>
+                        <li><a href="mon-espace-client.html">Mon espace</a></li>
+                        <li><a href="espace-entreprise.html">Espace entreprise</a></li>
+                        <li><a href="#">Mot de passe oublié</a></li>
+                        <li><a href="#">Aide</a></li>
+                        <li><a href="#">Contact support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul style="color: #d1d5db;">
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary-green);"></i>contact@bridgincorp.com</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary-green);"></i>+237 677 11 47 58</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary-green);"></i>Douala, Cameroun</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary-green);"></i>Yaoundé, Cameroun</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 BRIDG'IN SOLUTIONS. Tous droits réservés.</p>
+                <div class="footer-bottom-links">
+                    <a href="mentions-legales.html">Mentions légales</a>
+                    <a href="politique-confidentialite.html">Politique de confidentialité</a>
+                    <a href="plan-site.html">Plan du site</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gestion de la navigation dans le sidebar
+            const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+            
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Ne pas appliquer le comportement aux liens externes
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        
+                        // Désactiver tous les liens
+                        sidebarLinks.forEach(l => l.classList.remove('active'));
+                        
+                        // Activer le lien cliqué
+                        this.classList.add('active');
+                        
+                        // Faire défiler jusqu'à la section correspondante
+                        const targetId = this.getAttribute('href').substring(1);
+                        const targetSection = document.getElementById(targetId);
+                        
+                        if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+            
+            // Gestion du bouton de test de personnalité
+            const personalityTestButton = document.getElementById('start-personality-test');
+            
+            personalityTestButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Rediriger vers la page du test de personnalité
+                window.location.href = 'formulaire_test.html';
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

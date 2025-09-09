@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRIDG'IN SOLUTIONS - Formation, Conseil, Dynamique d'équipe</title>
+    <meta name="description" content="BRIDG'IN SOLUTIONS - Votre partenaire pour la formation professionnelle, le conseil stratégique et la dynamique d'équipe au Cameroun.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <img src="./image/logo bridgin.png" alt="BRIDG'IN SOLUTIONS" class="logo-img">
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Accueil</a></li>
+                    <li class="nav-dropdown">
+                    <a href="formation.html" class="nav-link">Formations<i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="management.html">Notre méthodologie</a></li>
+                        <li><a href="strategie.html">Nos domaines de formation</a></li>
+                        <li><a href="communication.html">Catalogues</a></li>
+                        <li><a href="certification.html">Retour client</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="conseil.html" class="nav-link">Conseil</a></li>
+                    <li><a href="dynamique.html" class="nav-link">Dynamique d'équipe</a></li>
+                    <li><a href="experience.html" class="nav-link">Expérience</a></li>
+                    <li><a href="apropos.html" class="nav-link">À Propos</a></li>
+                    <li><a href="ressources.html" class="nav-link">Ressources</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="espace-client.html" class="nav-link">espace client</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!--avant hero section-->
+    <section>
+        <div class="container">
+            <div class="hero-before">
+                <img src="./image/Image1.png" alt="BRIDG'IN SOLUTIONS" class="hero-before-image">
+                <a href="#heros" class="btn btn-primary">Découvrez notre raison d'être</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Hero Section -->
+<section id="heros" class="heros">
+    <div class="heros-bg-animation">
+        <video autoplay muted loop playsinline class="heros-bg-video">
+            <source src="./image/Screen Recording 2025-08-19 154728.mp4" type="video/mp4">
+        </video>
+        <div class="heros-bg-overlay"></div>
+    </div>
+    <div class="containers">
+        <h1 class="heros-title">Notre raison d'être</h1>
+        <p class="heros-subtitle">
+            Vous apporter une utilité mesurable, source de différenciation concurrentielle.
+        </p>
+        <div class="heros-additional">
+            <p class="heros-expertise">
+                Un champ d'expertises uniques pour hausser votre réel d'un ton, gage et trajectoire de vos succès futurs
+            </p>
+            <div class="heros-signature">
+                <p class="heros-motto">Notre ambition est votre réussite</p>
+                <p class="heros-ceo">Emmanuel NGANGOUM, CEO</p>
+            </div>
+        </div>
+        <div class="heros-cta">
+            <a href="formation.html" class="btn">Je découvre les formations</a>
+        </div>
+    </div>
+</section>
+    
+    <!-- Barre de recherche multicritère -->
+    <section class="section">
+        <div class="container">
+            <div class="search-bar">
+                <h2 class="search-title">Trouvez la formation qui vous correspond</h2>
+                <form class="search-form">
+                    <div class="search-filters">
+                        <div class="filter-group">
+                            <label class="filter-label">Domaine</label>
+                            <select id="domain" class="filter-select">
+                                <option value="">Choisissez votre métier ou fonction</option>
+                                <option value="comptable">Comptable</option>
+                                <option value="rh">Responsable RH</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="manager">Manager</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="logistique">Logistique</option>
+                                <option value="informatique">Informatique</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label class="filter-label">Compétence</label>
+                            <select id="competence" class="filter-select">
+                                <option value="">Compétence à acquérir ou renforcer</option>
+                                <option value="leadership">Leadership</option>
+                                <option value="communication">Communication</option>
+                                <option value="prise-parole">Prendre la parole en public</option>
+                                <option value="negociation">Négociation</option>
+                                <option value="gestion-temps">Gestion du temps</option>
+                                <option value="management">Management d'équipe</option>
+                                <option value="vente">Techniques de vente</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label class="filter-label">Objectif</label>
+                            <select id="objectif" class="filter-select">
+                                <option value="">Votre objectif professionnel</option>
+                                <option value="evolution">Évoluer vers un poste de manager</option>
+                                <option value="reconversion">Me reconvertir dans un autre domaine</option>
+                                <option value="prise-poste">Prise de poste</option>
+                                <option value="competences">Renforcer mes compétences</option>
+                                <option value="certification">Obtenir une certification</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="search-button">Rechercher</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Accès rapide aux trois pôles -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Nos solutions sur mesure</h2>
+            <p class="section-subtitle">
+                Découvrez nos trois pôles d'expertise pour accompagner votre développement professionnel et organisationnel
+            </p>
+            
+            <div class="cards-grid">
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fas fa-graduation-cap" style="color: var(--primary-green); font-size: 2rem; margin-bottom: 10px;"></i>
+                            En Formation
+                        </h3>
+                        <p class="card-description">
+                            Formations certifiantes et programmes sur-mesure pour développer vos compétences et accélérer votre carrière.
+                        </p>
+                        <div class="card-meta">
+                            <span>+50 formations disponibles</span>
+                            <a href="formation.html" class="btn btn-outline">Découvrir</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fas fa-lightbulb" style="color: var(--primary-blue); font-size: 2rem; margin-bottom: 10px;"></i>
+                            En Conseil
+                        </h3>
+                        <p class="card-description">
+                            Conseil stratégique RH & Organisation pour transformer vos défis en leviers de performance durable.
+                        </p>
+                        <div class="card-meta">
+                            <span>Audit & Accompagnement</span>
+                            <a href="conseil.html" class="btn btn-outline">Découvrir</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fas fa-users" style="color: var(--primary-green); font-size: 2rem; margin-bottom: 10px;"></i>
+                            En Dynamique d'équipe
+                        </h3>
+                        <p class="card-description">
+                            Team building et séminaires expérientiels pour renforcer la cohésion et la performance collective.
+                        </p>
+                        <div class="card-meta">
+                            <span>Activités modulables</span>
+                            <a href="dynamique.html" class="btn btn-outline">Découvrir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Formations à la une -->
+    <!-- Popup Formations à la une -->
+    <div id="formationsPopup" class="popup-overlay">
+        <div class="popup-content animate-on-scroll">
+            <button class="popup-close-btn" onclick="closePopup()">&times;</button>
+            <h2 class="section-title">Formations à la une</h2>
+            <p class="section-subtitle">
+                Découvrez nos formations les plus populaires, sélectionnées pour leur impact sur la carrière des participants
+            </p>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title">Management & Leadership</h3>
+                        <p class="card-description">
+                            Développez votre leadership et apprenez à manager des équipes avec efficacité et bienveillance.
+                        </p>
+                        <div class="card-meta">
+                            <span class="card-price">150 000 FCFA</span>
+                            <span>5 jours</span>
+                        </div>
+                        <a href="formation.html" class="btn" style="margin-top: 15px; width: 100%;">Voir les détails</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title">Communication Efficace</h3>
+                        <p class="card-description">
+                            Maîtrisez les techniques de communication pour améliorer vos relations professionnelles et votre influence.
+                        </p>
+                        <div class="card-meta">
+                            <span class="card-price">120 000 FCFA</span>
+                            <span>3 jours</span>
+                        </div>
+                        <a href="formation.html" class="btn" style="margin-top: 15px; width: 100%;">Voir les détails</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title">Gestion de Projet</h3>
+                        <p class="card-description">
+                            Apprenez à planifier, exécuter et contrôler des projets avec méthodologie et efficacité.
+                        </p>
+                        <div class="card-meta">
+                            <span class="card-price">180 000 FCFA</span>
+                            <span>5 jours</span>
+                        </div>
+                        <a href="formation.html" class="btn" style="margin-top: 15px; width: 100%;">Voir les détails</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Témoignages -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title" style="color: black;">Ce que disent nos participants</h2>
+            <p class="section-subtitle" style="color: gray">
+                Découvrez les témoignages de ceux qui ont fait confiance à BRIDG'IN SOLUTIONS
+            </p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate-on-scroll">
+                    <p class="testimonial-text">
+                        "La formation en leadership a transformé ma manière de manager mon équipe. Les résultats sont visibles dès le premier mois !"
+                    </p>
+                    <h4 class="testimonial-author">jessy </h4>
+                    <p class="testimonial-position">Responsable Marketing</p>
+                </div>
+                
+                <div class="testimonial-card animate-on-scroll">
+                    <p class="testimonial-text">
+                        "Une approche pédagogique exceptionnelle. Les formateurs sont experts et à l'écoute de nos besoins spécifiques."
+                    </p>
+                    <h4 class="testimonial-author">Jean </h4>
+                    <p class="testimonial-position">Directeur Commercial</p>
+                </div>
+                
+                <div class="testimonial-card animate-on-scroll">
+                    <p class="testimonial-text">
+                        "Le team building organisé par BRIDG'IN a renforcé la cohésion de notre équipe. Nous sommes plus performants et soudés."
+                    </p>
+                    <h4 class="testimonial-author">Sara</h4>
+                    <p class="testimonial-position">Directrice des Ressources Humaines</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Événements à venir -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Événements à venir</h2>
+            <p class="section-subtitle">
+                Participez à nos événements pour enrichir votre réseau et vos connaissances
+            </p>
+            
+            <div class="cards-grid">
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">Webinaire: Le leadership post-crise</h3>
+                        <p class="card-description">
+                            Découvrez les nouvelles approches du leadership dans un monde en constante évolution.
+                        </p>
+                        <div class="card-meta">
+                            <span><i class="fas fa-calendar"></i> 15 Mars 2024</span>
+                            <span><i class="fas fa-clock"></i> 14h - 16h</span>
+                        </div>
+                        <a href="ressources.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">S'inscrire</a>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">Atelier: Communication non-violente</h3>
+                        <p class="card-description">
+                            Apprenez les techniques de communication pour résoudre les conflits et améliorer les relations.
+                        </p>
+                        <div class="card-meta">
+                            <span><i class="fas fa-calendar"></i> 22 Mars 2024</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Douala</span>
+                        </div>
+                        <a href="ressources.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">S'inscrire</a>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">Séminaire: Management d'équipe à distance</h3>
+                        <p class="card-description">
+                            Maîtrisez les outils et méthodes pour manager efficacement des équipes distantes.
+                        </p>
+                        <div class="card-meta">
+                            <span><i class="fas fa-calendar"></i> 5 Avril 2024</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Yaoundé</span>
+                        </div>
+                        <a href="ressources.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">S'inscrire</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo">
+                        <img src="./image/logo bridgin.png" alt="BRIDG'IN SOLUTIONS" class="logo-img">
+                    </div>
+                    <p style="color: #d1d5db; margin-bottom: 20px;">
+                        Notre ambition est votre réussite. Nous vous accompagnons dans le développement de vos compétences et la transformation de votre organisation.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="formation.html">Formations</a></li>
+                        <li><a href="conseil.html">Conseil</a></li>
+                        <li><a href="dynamique.html">Dynamique d'équipe</a></li>
+                        <li><a href="experience.html">Expérience apprenant</a></li>
+                        <li><a href="apropos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Ressources</h3>
+                    <ul>
+                        <li><a href="ressources.html">Blog</a></li>
+                        <li><a href="ressources.html">Webinaires</a></li>
+                        <li><a href="ressources.html">Livres blancs</a></li>
+                        <li><a href="ressources.html">Études de cas</a></li>
+                        <li><a href="plan-site.html">Plan du site</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul style="color: #d1d5db;">
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary-green);"></i>contact@bridgincorp.com</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary-green);"></i>+237 677 11 47 58</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary-green);"></i>Douala, Cameroun</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary-green);"></i>Yaoundé, Cameroun</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 BRIDG'IN SOLUTIONS. Tous droits réservés.</p>
+                <div class="footer-bottom-links">
+                    <a href="mentions-legales.html">Mentions légales</a>
+                    <a href="politique-confidentialite.html">Politique de confidentialité</a>
+                    <a href="plan-site.html">Plan du site</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Barre d'aide flottante -->
+    <div class="help-bar">
+        <button class="help-button">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="help-options">
+            <div class="help-option" data-help="chat">
+                <i class="fas fa-comment"></i>
+                <span>Chat en direct</span>
+            </div>
+            <div class="help-option" data-help="call">
+                <i class="fas fa-phone"></i>
+                <span>Être rappelé</span>
+            </div>
+            <div class="help-option" data-help="whatsapp">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

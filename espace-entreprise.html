@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Entreprise - BRIDG'IN SOLUTIONS</title>
+    <meta name="description" content="Espace entreprise BRIDG'IN SOLUTIONS - Suivez les formations de vos collaborateurs et gérez leur développement professionnel.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .stat-card h4 {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .stat-card .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .employee-list {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .employee-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .employee-table th,
+        .employee-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .employee-table th {
+            background-color: var(--light-gray);
+            font-weight: 600;
+        }
+        
+        .employee-table tr:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-completed {
+            background-color: rgba(72, 187, 120, 0.1);
+            color: var(--primary-green);
+        }
+        
+        .status-in-progress {
+            background-color: rgba(237, 137, 54, 0.1);
+            color: #ed8936;
+        }
+        
+        .status-not-started {
+            background-color: rgba(160, 174, 192, 0.1);
+            color: #a0aec0;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tab:hover {
+            color: var(--primary-blue);
+        }
+        
+        .tab.active {
+            color: var(--primary-blue);
+            border-bottom-color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-green);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+        
+        .training-session {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .session-date {
+            font-size: 0.9rem;
+            color: var(--secondary-gray);
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .filter-group label {
+            font-size: 0.9rem;
+            color: var(--secondary-gray);
+        }
+        
+        .filter-group select,
+        .filter-group input {
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .employee-table {
+                font-size: 0.9rem;
+            }
+            
+            .employee-table th,
+            .employee-table td {
+                padding: 8px 5px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <img src="./image/logo bridgin.png" alt="BRIDG'IN SOLUTIONS" class="logo-img">
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Accueil</a></li>
+                    <li><a href="formation.html" class="nav-link">Formations</a></li>
+                    <li><a href="conseil.html" class="nav-link">Conseil</a></li>
+                    <li><a href="dynamique.html" class="nav-link">Dynamique d'équipe</a></li>
+                    <li><a href="experience.html" class="nav-link">Expérience</a></li>
+                    <li><a href="apropos.html" class="nav-link">À Propos</a></li>
+                    <li><a href="ressources.html" class="nav-link">Ressources</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="espace-client.html" class="nav-link">espace client</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Espace Entreprise</h1>
+                <p class="hero-subtitle">
+                    Suivez les formations de vos collaborateurs et gérez leur développement professionnel
+                </p>
+                <div class="hero-cta">
+                    <a href="#dashboard" class="btn">Tableau de bord</a>
+                    <a href="#employees" class="btn btn-outline">Mes collaborateurs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tableau de bord -->
+    <section id="dashboard" class="section">
+        <div class="container">
+            <h2 class="section-title">Tableau de bord</h2>
+            <p class="section-subtitle">
+                Vue d'ensemble de l'activité de formation de votre entreprise
+            </p>
+            
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users" style="color: var(--primary-green);"></i>
+                    <h4>Collaborateurs formés</h4>
+                    <p class="stat-value" style="color: var(--primary-green);">156</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-check-circle" style="color: var(--primary-blue);"></i>
+                    <h4>Taux de complétion</h4>
+                    <p class="stat-value" style="color: var(--primary-blue);">94%</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-star" style="color: var(--primary-green);"></i>
+                    <h4>Satisfaction moyenne</h4>
+                    <p class="stat-value" style="color: var(--primary-green);">4.8/5</p>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-graduation-cap" style="color: var(--primary-blue);"></i>
+                    <h4>Formations en cours</h4>
+                    <p class="stat-value" style="color: var(--primary-blue);">12</p>
+                </div>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="sessions">Sessions à venir</div>
+                <div class="tab" data-tab="reports">Rapports</div>
+                <div class="tab" data-tab="budget">Budget formation</div>
+            </div>
+            
+            <div class="tab-content active" id="sessions">
+                <div class="training-session">
+                    <div class="session-header">
+                        <h3>Management & Leadership - Groupe 3</h3>
+                        <span class="session-date">15-19 Juillet 2024</span>
+                    </div>
+                    <p>12 participants inscrits</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                    <div class="action-buttons" style="margin-top: 10px;">
+                        <a href="#" class="btn btn-small">Voir les détails</a>
+                        <a href="#" class="btn btn-outline btn-small">Contacter le formateur</a>
+                    </div>
+                </div>
+                
+                <div class="training-session">
+                    <div class="session-header">
+                        <h3>Communication Efficace - Groupe 2</h3>
+                        <span class="session-date">22-24 Juillet 2024</span>
+                    </div>
+                    <p>8 participants inscrits</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%;"></div>
+                    </div>
+                    <div class="action-buttons" style="margin-top: 10px;">
+                        <a href="#" class="btn btn-small">Voir les détails</a>
+                        <a href="#" class="btn btn-outline btn-small">Contacter le formateur</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="reports">
+                <div class="export-buttons">
+                    <a href="#" class="btn btn-outline">
+                        <i class="fas fa-file-pdf" style="margin-right: 5px;"></i>
+                        Exporter en PDF
+                    </a>
+                    <a href="#" class="btn btn-outline">
+                        <i class="fas fa-file-excel" style="margin-right: 5px;"></i>
+                        Exporter en Excel
+                    </a>
+                    <a href="#" class="btn btn-outline">
+                        <i class="fas fa-envelope" style="margin-right: 5px;"></i>
+                        Envoyer par email
+                    </a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-content">
+                        <h3 style="margin-bottom: 15px;">Rapport trimestriel</h3>
+                        <p>Générez des rapports détaillés sur l'activité de formation de votre entreprise, y compris :</p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Nombre de collaborateurs formés</li>
+                            <li>Taux de complétion par formation</li>
+                            <li>Satisfaction et feedbacks</li>
+                            <li>Retour sur investissement</li>
+                            <li>Recommandations pour le prochain trimestre</li>
+                        </ul>
+                        <a href="#" class="btn" style="margin-top: 15px;">Générer un rapport</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="budget">
+                <div class="card">
+                    <div class="card-content">
+                        <h3 style="margin-bottom: 15px;">Budget formation 2024</h3>
+                        <div style="margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Budget alloué</span>
+                                <span>50 000 000 FCFA</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%; background-color: var(--primary-blue);"></div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Budget utilisé</span>
+                                <span>32 500 000 FCFA (65%)</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Budget restant</span>
+                                <span>17 500 000 FCFA (35%)</span>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                            <div style="text-align: center; padding: 15px; background-color: var(--light-gray); border-radius: var(--border-radius);">
+                                <i class="fas fa-plus-circle" style="color: var(--primary-green); font-size: 1.5rem; margin-bottom: 5px;"></i>
+                                <p>Ajouter des fonds</p>
+                            </div>
+                            
+                            <div style="text-align: center; padding: 15px; background-color: var(--light-gray); border-radius: var(--border-radius);">
+                                <i class="fas fa-history" style="color: var(--primary-blue); font-size: 1.5rem; margin-bottom: 5px;"></i>
+                                <p>Historique des transactions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Liste des collaborateurs -->
+    <section id="employees" class="section" style="background-color: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">Mes collaborateurs</h2>
+            <p class="section-subtitle">
+                Suivez la progression de chaque collaborateur dans ses formations
+            </p>
+            
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label>Département</label>
+                    <select>
+                        <option>Tous les départements</option>
+                        <option>Direction</option>
+                        <option>Ressources Humaines</option>
+                        <option>Marketing</option>
+                        <option>Ventes</option>
+                        <option>Finance</option>
+                        <option>Technique</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Statut de formation</label>
+                    <select>
+                        <option>Tous les statuts</option>
+                        <option>Terminé</option>
+                        <option>En cours</option>
+                        <option>Non commencé</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Rechercher</label>
+                    <input type="text" placeholder="Nom, prénom, email...">
+                </div>
+            </div>
+            
+            <div class="employee-list">
+                <table class="employee-table">
+                    <thead>
+                        <tr>
+                            <th>Collaborateur</th>
+                            <th>Département</th>
+                            <th>Formation en cours</th>
+                            <th>Progression</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--primary-blue); color: white; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold;">
+                                        JL
+                                    </div>
+                                    <div>
+                                        <div>Jessy Laresca</div>
+                                        <div style="font-size: 0.8rem; color: var(--secondary-gray);">KL_jessy4@entreprise.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Direction</td>
+                            <td>Management & Leadership</td>
+                            <td>
+                                <div>75%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%;"></div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-in-progress">En cours</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="btn btn-outline btn-small">Détails</a>
+                                    <a href="#" class="btn btn-outline btn-small">Message</a>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--primary-green); color: white; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold;">
+                                        MF
+                                    </div>
+                                    <div>
+                                        <div>Marie-France</div>
+                                        <div style="font-size: 0.8rem; color: var(--secondary-gray);">KL_jessy4@entreprise.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Ressources Humaines</td>
+                            <td>Communication Efficace</td>
+                            <td>
+                                <div>100%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%;"></div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-completed">Terminé</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="btn btn-outline btn-small">Détails</a>
+                                    <a href="#" class="btn btn-outline btn-small">Message</a>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--primary-blue); color: white; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold;">
+                                        PC
+                                    </div>
+                                    <div>
+                                        <div>Pierre</div>
+                                        <div style="font-size: 0.8rem; color: var(--secondary-gray);">pierre4774@entreprise.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Ventes</td>
+                            <td>Gestion de Projet</td>
+                            <td>
+                                <div>0%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%;"></div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-not-started">Non commencé</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="btn btn-outline btn-small">Détails</a>
+                                    <a href="#" class="btn btn-outline btn-small">Message</a>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center;">
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--primary-green); color: white; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold;">
+                                        DY
+                                    </div>
+                                    <div>
+                                        <div>David Yotcha</div>
+                                        <div style="font-size: 0.8rem; color: var(--secondary-gray);">KL_jessy4@entreprise.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Marketing</td>
+                            <td>Management & Leadership</td>
+                            <td>
+                                <div>40%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 40%;"></div>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-in-progress">En cours</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="btn btn-outline btn-small">Détails</a>
+                                    <a href="#" class="btn btn-outline btn-small">Message</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="#" class="btn btn-outline">
+                    <i class="fas fa-file-export" style="margin-right: 5px;"></i>
+                    Exporter la liste
+                </a>
+                <a href="#" class="btn">
+                    <i class="fas fa-user-plus" style="margin-right: 5px;"></i>
+                    Ajouter un collaborateur
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                   <div class="logo">
+                        <img src="./image/logo bridgin.png" alt="BRIDG'IN SOLUTIONS" class="logo-img">
+                    </div>
+                    <p style="color: #d1d5db; margin-bottom: 20px;">
+                        Notre ambition est votre réussite. Nous vous accompagnons dans le développement de vos compétences et la transformation de votre organisation.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="formation.html">Formations</a></li>
+                        <li><a href="conseil.html">Conseil</a></li>
+                        <li><a href="dynamique.html">Dynamique d'équipe</a></li>
+                        <li><a href="experience.html">Expérience apprenant</a></li>
+                        <li><a href="apropos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Espace client</h3>
+                    <ul>
+                        <li><a href="espace-client.html">Connexion</a></li>
+                        <li><a href="espace-client.html">Inscription</a></li>
+                        <li><a href="espace-entreprise.html">Espace entreprise</a></li>
+                        <li><a href="#">Mot de passe oublié</a></li>
+                        <li><a href="#">Aide</a></li>
+                        <li><a href="#">Contact support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul style="color: #d1d5db;">
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary-green);"></i>contact@bridgincorp.com</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary-green);"></i>+237 677 11 47 58</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary-green);"></i>Douala, Cameroun</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary-green);"></i>Yaoundé, Cameroun</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 BRIDG'IN SOLUTIONS. Tous droits réservés.</p>
+                <div class="footer-bottom-links">
+                    <a href="mentions-legales.html">Mentions légales</a>
+                    <a href="politique-confidentialite.html">Politique de confidentialité</a>
+                    <a href="plan-site.html">Plan du site</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Gestion des onglets
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Désactiver tous les onglets
+                    tabs.forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Activer l'onglet cliqué
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Style de Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --green: #4CAF50; /* Vert du logo */
+            --dark-green: #2E7D32; /* Vert foncé */
+            --blue: #1976D2; /* Bleu du logo */
+            --black: #212121; /* Noir du logo */
+            --gray: #757575; /* Gris du slogan */
+            --light-gray: #F5F5F5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--green), var(--dark-green));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header:after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 30px;
+            background-color: var(--green);
+            border-radius: 50% 50% 0 0;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        .intro {
+            padding: 25px;
+            background-color: var(--light-gray);
+            border-left: 5px solid var(--blue);
+            margin: 20px;
+            border-radius: 5px;
+        }
+
+        .form-section {
+            padding: 20px;
+        }
+
+        .theme {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .theme-title {
+            color: var(--dark-green);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-title:before {
+            content: "";
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: var(--blue);
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .statement {
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .statement:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .statement-code {
+            font-weight: bold;
+            color: var(--blue);
+            margin-right: 10px;
+        }
+
+        .statement-text {
+            flex-grow: 1;
+        }
+
+        .rating {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .rating input[type="radio"] {
+            display: none;
+        }
+
+        .rating label {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            text-align: center;
+            margin-left: 5px;
+            border-radius: 50%;
+            background-color: #eee;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .rating label:hover {
+            background-color: var(--blue);
+            color: white;
+        }
+
+        .rating input[type="radio"]:checked + label {
+            background-color: var(--green);
+            color: white;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, var(--green), var(--dark-green));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .results {
+            display: none;
+            padding: 30px;
+            background-color: white;
+            border-top: 5px solid var(--blue);
+        }
+
+        .results-title {
+            color: var(--dark-green);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .results-table th, .results-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .results-table th {
+            background-color: var(--light-gray);
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .results-table .total-row {
+            background-color: var(--light-gray);
+            font-weight: bold;
+        }
+
+        .style-result {
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .style-laxiste { background-color: #FFECB3; color: #FF8F00; }
+        .style-social { background-color: #C8E6C9; color: #2E7D32; }
+        .style-intermediaire { background-color: #BBDEFB; color: #1565C0; }
+        .style-autoritaire { background-color: #FFCDD2; color: #C62828; }
+        .style-democratique { background-color: #D1C4E9; color: #4527A0; }
+
+        .bridge-icon {
+            display: inline-block;
+            width: 30px;
+            height: 15px;
+            background-color: var(--green);
+            border-radius: 15px 15px 0 0;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            background-color: var(--light-gray);
+        }
+
+        @media (max-width: 768px) {
+            .statement {
+                flex-direction: column;
+            }
+            
+            .rating {
+                justify-content: center;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Test de Style de Management</h1>
+            <div class="subtitle">Découvrez votre style de management dominant</div>
+        </header>
+        
+    </div>
+        <div class="intro">
+            <p>Pour ce test, vous devez vous mettre dans la posture de manager et classer par ordre d'importance (de 1 à 5) les énoncés suivants :</p>
+            <ul>
+                <li><strong>5</strong> : Ce qui vous ressemble le plus</li>
+                <li><strong>1</strong> : Ce qui vous ressemble le moins</li>
+            </ul>
+        </div>
+
+        <form id="management-form" method="post" action="save_results.php">
+            <div class="form-section">
+                <!-- Thème 1: Décisions -->
+                <div class="theme">
+                    <div class="theme-title">1. LA PRISE DE DÉCISION</div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">A</div>
+                        <div class="statement-text">J'accepte la décision des autres</div>
+                        <div class="rating">
+                            <input type="radio" id="decisions-A-1" name="decisions-A" value="1">
+                            <label for="decisions-A-1">1</label>
+                            <input type="radio" id="decisions-A-2" name="decisions-A" value="2">
+                            <label for="decisions-A-2">2</label>
+                            <input type="radio" id="decisions-A-3" name="decisions-A" value="3">
+                            <label for="decisions-A-3">3</label>
+                            <input type="radio" id="decisions-A-4" name="decisions-A" value="4">
+                            <label for="decisions-A-4">4</label>
+                            <input type="radio" id="decisions-A-5" name="decisions-A" value="5">
+                            <label for="decisions-A-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">B</div>
+                        <div class="statement-text">J'accorde une grande importance au maintien des bonnes relations</div>
+                        <div class="rating">
+                            <input type="radio" id="decisions-B-1" name="decisions-B" value="1">
+                            <label for="decisions-B-1">1</label>
+                            <input type="radio" id="decisions-B-2" name="decisions-B" value="2">
+                            <label for="decisions-B-2">2</label>
+                            <input type="radio" id="decisions-B-3" name="decisions-B" value="3">
+                            <label for="decisions-B-3">3</label>
+                            <input type="radio" id="decisions-B-4" name="decisions-B" value="4">
+                            <label for="decisions-B-4">4</label>
+                            <input type="radio" id="decisions-B-5" name="decisions-B" value="5">
+                            <label for="decisions-B-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">C</div>
+                        <div class="statement-text">Je recherche des décisions qui sans être parfaites, permettent de progresser</div>
+                        <div class="rating">
+                            <input type="radio" id="decisions-C-1" name="decisions-C" value="1">
+                            <label for="decisions-C-1">1</label>
+                            <input type="radio" id="decisions-C-2" name="decisions-C" value="2">
+                            <label for="decisions-C-2">2</label>
+                            <input type="radio" id="decisions-C-3" name="decisions-C" value="3">
+                            <label for="decisions-C-3">3</label>
+                            <input type="radio" id="decisions-C-4" name="decisions-C" value="4">
+                            <label for="decisions-C-4">4</label>
+                            <input type="radio" id="decisions-C-5" name="decisions-C" value="5">
+                            <label for="decisions-C-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">D</div>
+                        <div class="statement-text">J'accorde une grande importance à prendre des décisions qui collent au groupe</div>
+                        <div class="rating">
+                            <input type="radio" id="decisions-D-1" name="decisions-D" value="1">
+                            <label for="decisions-D-1">1</label>
+                            <input type="radio" id="decisions-D-2" name="decisions-D" value="2">
+                            <label for="decisions-D-2">2</label>
+                            <input type="radio" id="decisions-D-3" name="decisions-D" value="3">
+                            <label for="decisions-D-3">3</label>
+                            <input type="radio" id="decisions-D-4" name="decisions-D" value="4">
+                            <label for="decisions-D-4">4</label>
+                            <input type="radio" id="decisions-D-5" name="decisions-D" value="5">
+                            <label for="decisions-D-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">E</div>
+                        <div class="statement-text">Je recherche des décisions saines, créatives, qui soient comprises et acceptées</div>
+                        <div class="rating">
+                            <input type="radio" id="decisions-E-1" name="decisions-E" value="1">
+                            <label for="decisions-E-1">1</label>
+                            <input type="radio" id="decisions-E-2" name="decisions-E" value="2">
+                            <label for="decisions-E-2">2</label>
+                            <input type="radio" id="decisions-E-3" name="decisions-E" value="3">
+                            <label for="decisions-E-3">3</label>
+                            <input type="radio" id="decisions-E-4" name="decisions-E" value="4">
+                            <label for="decisions-E-4">4</label>
+                            <input type="radio" id="decisions-E-5" name="decisions-E" value="5">
+                            <label for="decisions-E-5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thème 2: Convictions -->
+                <div class="theme">
+                    <div class="theme-title">2. CONVICTIONS</div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">A</div>
+                        <div class="statement-text">J'accepte l'opinion des autres sans prendre parti</div>
+                        <div class="rating">
+                            <input type="radio" id="convictions-A-1" name="convictions-A" value="1">
+                            <label for="convictions-A-1">1</label>
+                            <input type="radio" id="convictions-A-2" name="convictions-A" value="2">
+                            <label for="convictions-A-2">2</label>
+                            <input type="radio" id="convictions-A-3" name="convictions-A" value="3">
+                            <label for="convictions-A-3">3</label>
+                            <input type="radio" id="convictions-A-4" name="convictions-A" value="4">
+                            <label for="convictions-A-4">4</label>
+                            <input type="radio" id="convictions-A-5" name="convictions-A" value="5">
+                            <label for="convictions-A-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">B</div>
+                        <div class="statement-text">Je préfère accepter l'opinion des autres plutôt que mettre la mienne en avant</div>
+                        <div class="rating">
+                            <input type="radio" id="convictions-B-1" name="convictions-B" value="1">
+                            <label for="convictions-B-1">1</label>
+                            <input type="radio" id="convictions-B-2" name="convictions-B" value="2">
+                            <label for="convictions-B-2">2</label>
+                            <input type="radio" id="convictions-B-3" name="convictions-B" value="3">
+                            <label for="convictions-B-3">3</label>
+                            <input type="radio" id="convictions-B-4" name="convictions-B" value="4">
+                            <label for="convictions-B-4">4</label>
+                            <input type="radio" id="convictions-B-5" name="convictions-B" value="5">
+                            <label for="convictions-B-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">C</div>
+                        <div class="statement-text">Quand l'opinion des autres est différente de la mienne, j'essaie de trouver un compromis</div>
+                        <div class="rating">
+                            <input type="radio" id="convictions-C-1" name="convictions-C" value="1">
+                            <label for="convictions-C-1">1</label>
+                            <input type="radio" id="convictions-C-2" name="convictions-C" value="2">
+                            <label for="convictions-C-2">2</label>
+                            <input type="radio" id="convictions-C-3" name="convictions-C" value="3">
+                            <label for="convictions-C-3">3</label>
+                            <input type="radio" id="convictions-C-4" name="convictions-C" value="4">
+                            <label for="convictions-C-4">4</label>
+                            <input type="radio" id="convictions-C-5" name="convictions-C" value="5">
+                            <label for="convictions-C-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">D</div>
+                        <div class="statement-text">Je défends mon opinion, mes idées, aux dépens des autres s'il le faut</div>
+                        <div class="rating">
+                            <input type="radio" id="convictions-D-1" name="convictions-D" value="1">
+                            <label for="convictions-D-1">1</label>
+                            <input type="radio" id="convictions-D-2" name="convictions-D" value="2">
+                            <label for="convictions-D-2">2</label>
+                            <input type="radio" id="convictions-D-3" name="convictions-D" value="3">
+                            <label for="convictions-D-3">3</label>
+                            <input type="radio" id="convictions-D-4" name="convictions-D" value="4">
+                            <label for="convictions-D-4">4</label>
+                            <input type="radio" id="convictions-D-5" name="convictions-D" value="5">
+                            <label for="convictions-D-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">E</div>
+                        <div class="statement-text">Je recherche l'opinion des autres et suis prêt(e) à l'accepter si elle a du bon sens</div>
+                        <div class="rating">
+                            <input type="radio" id="convictions-E-1" name="convictions-E" value="1">
+                            <label for="convictions-E-1">1</label>
+                            <input type="radio" id="convictions-E-2" name="convictions-E" value="2">
+                            <label for="convictions-E-2">2</label>
+                            <input type="radio" id="convictions-E-3" name="convictions-E" value="3">
+                            <label for="convictions-E-3">3</label>
+                            <input type="radio" id="convictions-E-4" name="convictions-E" value="4">
+                            <label for="convictions-E-4">4</label>
+                            <input type="radio" id="convictions-E-5" name="convictions-E" value="5">
+                            <label for="convictions-E-5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thème 3: Conflit -->
+                <div class="theme">
+                    <div class="theme-title">3. CONFLIT</div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">A</div>
+                        <div class="statement-text">Si un conflit apparaît, j'essaie de demeurer neutre et je reste à l'écart</div>
+                        <div class="rating">
+                            <input type="radio" id="conflit-A-1" name="conflit-A" value="1">
+                            <label for="conflit-A-1">1</label>
+                            <input type="radio" id="conflit-A-2" name="conflit-A" value="2">
+                            <label for="conflit-A-2">2</label>
+                            <input type="radio" id="conflit-A-3" name="conflit-A" value="3">
+                            <label for="conflit-A-3">3</label>
+                            <input type="radio" id="conflit-A-4" name="conflit-A" value="4">
+                            <label for="conflit-A-4">4</label>
+                            <input type="radio" id="conflit-A-5" name="conflit-A" value="5">
+                            <label for="conflit-A-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">B</div>
+                        <div class="statement-text">J'essaie d'éviter les conflits, mais s'ils apparaissent, j'essaie d'agir comme médiateur</div>
+                        <div class="rating">
+                            <input type="radio" id="conflit-B-1" name="conflit-B" value="1">
+                            <label for="conflit-B-1">1</label>
+                            <input type="radio" id="conflit-B-2" name="conflit-B" value="2">
+                            <label for="conflit-B-2">2</label>
+                            <input type="radio" id="conflit-B-3" name="conflit-B" value="3">
+                            <label for="conflit-B-3">3</label>
+                            <input type="radio" id="conflit-B-4" name="conflit-B" value="4">
+                            <label for="conflit-B-4">4</label>
+                            <input type="radio" id="conflit-B-5" name="conflit-B" value="5">
+                            <label for="conflit-B-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">C</div>
+                        <div class="statement-text">Si un conflit apparaît, j'essaie d'être juste, mais ferme et de trouver une solution équitable</div>
+                        <div class="rating">
+                            <input type="radio" id="conflit-C-1" name="conflit-C" value="1">
+                            <label for="conflit-C-1">1</label>
+                            <input type="radio" id="conflit-C-2" name="conflit-C" value="2">
+                            <label for="conflit-C-2">2</label>
+                            <input type="radio" id="conflit-C-3" name="conflit-C" value="3">
+                            <label for="conflit-C-3">3</label>
+                            <input type="radio" id="conflit-C-4" name="conflit-C" value="4">
+                            <label for="conflit-C-4">4</label>
+                            <input type="radio" id="conflit-C-5" name="conflit-C" value="5">
+                            <label for="conflit-C-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">D</div>
+                        <div class="statement-text">Si un conflit apparaît, j'essaie de l'arrêter immédiatement ou d'imposer mon point de vue</div>
+                        <div class="rating">
+                            <input type="radio" id="conflit-D-1" name="conflit-D" value="1">
+                            <label for="conflit-D-1">1</label>
+                            <input type="radio" id="conflit-D-2" name="conflit-D" value="2">
+                            <label for="conflit-D-2">2</label>
+                            <input type="radio" id="conflit-D-3" name="conflit-D" value="3">
+                            <label for="conflit-D-3">3</label>
+                            <input type="radio" id="conflit-D-4" name="conflit-D" value="4">
+                            <label for="conflit-D-4">4</label>
+                            <input type="radio" id="conflit-D-5" name="conflit-D" value="5">
+                            <label for="conflit-D-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">E</div>
+                        <div class="statement-text">Si un conflit apparaît, j'essaie d'identifier les causes et de les éliminer</div>
+                        <div class="rating">
+                            <input type="radio" id="conflit-E-1" name="conflit-E" value="1">
+                            <label for="conflit-E-1">1</label>
+                            <input type="radio" id="conflit-E-2" name="conflit-E" value="2">
+                            <label for="conflit-E-2">2</label>
+                            <input type="radio" id="conflit-E-3" name="conflit-E" value="3">
+                            <label for="conflit-E-3">3</label>
+                            <input type="radio" id="conflit-E-4" name="conflit-E" value="4">
+                            <label for="conflit-E-4">4</label>
+                            <input type="radio" id="conflit-E-5" name="conflit-E" value="5">
+                            <label for="conflit-E-5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thème 4: Émotions -->
+                <div class="theme">
+                    <div class="theme-title">4. ÉMOTION</div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">A</div>
+                        <div class="statement-text">En restant neutre, je ne suis pas souvent impliqué(e)</div>
+                        <div class="rating">
+                            <input type="radio" id="emotions-A-1" name="emotions-A" value="1">
+                            <label for="emotions-A-1">1</label>
+                            <input type="radio" id="emotions-A-2" name="emotions-A" value="2">
+                            <label for="emotions-A-2">2</label>
+                            <input type="radio" id="emotions-A-3" name="emotions-A" value="3">
+                            <label for="emotions-A-3">3</label>
+                            <input type="radio" id="emotions-A-4" name="emotions-A" value="4">
+                            <label for="emotions-A-4">4</label>
+                            <input type="radio" id="emotions-A-5" name="emotions-A" value="5">
+                            <label for="emotions-A-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">B</div>
+                        <div class="statement-text">À cause des problèmes que les tensions produisent, j'essaie d'être chaleureux et sympathique avec tous</div>
+                        <div class="rating">
+                            <input type="radio" id="emotions-B-1" name="emotions-B" value="1">
+                            <label for="emotions-B-1">1</label>
+                            <input type="radio" id="emotions-B-2" name="emotions-B" value="2">
+                            <label for="emotions-B-2">2</label>
+                            <input type="radio" id="emotions-B-3" name="emotions-B" value="3">
+                            <label for="emotions-B-3">3</label>
+                            <input type="radio" id="emotions-B-4" name="emotions-B" value="4">
+                            <label for="emotions-B-4">4</label>
+                            <input type="radio" id="emotions-B-5" name="emotions-B" value="5">
+                            <label for="emotions-B-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">C</div>
+                        <div class="statement-text">Sous la pression, je me sens en insécurité et ne sais trop comment réagir</div>
+                        <div class="rating">
+                            <input type="radio" id="emotions-C-1" name="emotions-C" value="1">
+                            <label for="emotions-C-1">1</label>
+                            <input type="radio" id="emotions-C-2" name="emotions-C" value="2">
+                            <label for="emotions-C-2">2</label>
+                            <input type="radio" id="emotions-C-3" name="emotions-C" value="3">
+                            <label for="emotions-C-3">3</label>
+                            <input type="radio" id="emotions-C-4" name="emotions-C" value="4">
+                            <label for="emotions-C-4">4</label>
+                            <input type="radio" id="emotions-C-5" name="emotions-C" value="5">
+                            <label for="emotions-C-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">D</div>
+                        <div class="statement-text">Quand cela ne fonctionne pas à mon goût, je me défends, résiste et argumente</div>
+                        <div class="rating">
+                            <input type="radio" id="emotions-D-1" name="emotions-D" value="1">
+                            <label for="emotions-D-1">1</label>
+                            <input type="radio" id="emotions-D-2" name="emotions-D" value="2">
+                            <label for="emotions-D-2">2</label>
+                            <input type="radio" id="emotions-D-3" name="emotions-D" value="3">
+                            <label for="emotions-D-3">3</label>
+                            <input type="radio" id="emotions-D-4" name="emotions-D" value="4">
+                            <label for="emotions-D-4">4</label>
+                            <input type="radio" id="emotions-D-5" name="emotions-D" value="5">
+                            <label for="emotions-D-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">E</div>
+                        <div class="statement-text">Si je suis provoqué(e), je me contrôle même si mon impatience est visible</div>
+                        <div class="rating">
+                            <input type="radio" id="emotions-E-1" name="emotions-E" value="1">
+                            <label for="emotions-E-1">1</label>
+                            <input type="radio" id="emotions-E-2" name="emotions-E" value="2">
+                            <label for="emotions-E-2">2</label>
+                            <input type="radio" id="emotions-E-3" name="emotions-E" value="3">
+                            <label for="emotions-E-3">3</label>
+                            <input type="radio" id="emotions-E-4" name="emotions-E" value="4">
+                            <label for="emotions-E-4">4</label>
+                            <input type="radio" id="emotions-E-5" name="emotions-E" value="5">
+                            <label for="emotions-E-5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thème 5: Humour -->
+                <div class="theme">
+                    <div class="theme-title">5. HUMOUR</div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">A</div>
+                        <div class="statement-text">Mon humour est vu par les autres comme déplacé</div>
+                        <div class="rating">
+                            <input type="radio" id="humour-A-1" name="humour-A" value="1">
+                            <label for="humour-A-1">1</label>
+                            <input type="radio" id="humour-A-2" name="humour-A" value="2">
+                            <label for="humour-A-2">2</label>
+                            <input type="radio" id="humour-A-3" name="humour-A" value="3">
+                            <label for="humour-A-3">3</label>
+                            <input type="radio" id="humour-A-4" name="humour-A" value="4">
+                            <label for="humour-A-4">4</label>
+                            <input type="radio" id="humour-A-5" name="humour-A" value="5">
+                            <label for="humour-A-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">B</div>
+                        <div class="statement-text">Mon humour sert à maintenir de bonnes relations avec les autres, ou lorsqu'il y a des tensions, il fait oublier le caractère sérieux de la situation</div>
+                        <div class="rating">
+                            <input type="radio" id="humour-B-1" name="humour-B" value="1">
+                            <label for="humour-B-1">1</label>
+                            <input type="radio" id="humour-B-2" name="humour-B" value="2">
+                            <label for="humour-B-2">2</label>
+                            <input type="radio" id="humour-B-3" name="humour-B" value="3">
+                            <label for="humour-B-3">3</label>
+                            <input type="radio" id="humour-B-4" name="humour-B" value="4">
+                            <label for="humour-B-4">4</label>
+                            <input type="radio" id="humour-B-5" name="humour-B" value="5">
+                            <label for="humour-B-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">C</div>
+                        <div class="statement-text">Mon humour me sert à défendre mes positions</div>
+                        <div class="rating">
+                            <input type="radio" id="humour-C-1" name="humour-C" value="1">
+                            <label for="humour-C-1">1</label>
+                            <input type="radio" id="humour-C-2" name="humour-C" value="2">
+                            <label for="humour-C-2">2</label>
+                            <input type="radio" id="humour-C-3" name="humour-C" value="3">
+                            <label for="humour-C-3">3</label>
+                            <input type="radio" id="humour-C-4" name="humour-C" value="4">
+                            <label for="humour-C-4">4</label>
+                            <input type="radio" id="humour-C-5" name="humour-C" value="5">
+                            <label for="humour-C-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">D</div>
+                        <div class="statement-text">Mon humour est moqueur et caustique</div>
+                        <div class="rating">
+                            <input type="radio" id="humour-D-1" name="humour-D" value="1">
+                            <label for="humour-D-1">1</label>
+                            <input type="radio" id="humour-D-2" name="humour-D" value="2">
+                            <label for="humour-D-2">2</label>
+                            <input type="radio" id="humour-D-3" name="humour-D" value="3">
+                            <label for="humour-D-3">3</label>
+                            <input type="radio" id="humour-D-4" name="humour-D" value="4">
+                            <label for="humour-D-4">4</label>
+                            <input type="radio" id="humour-D-5" name="humour-D" value="5">
+                            <label for="humour-D-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">E</div>
+                        <div class="statement-text">Mon humour s'adapte aux circonstances et redonne aux choses leur juste valeur. Je conserve mon sens de l'humour même en cas de crise</div>
+                        <div class="rating">
+                            <input type="radio" id="humour-E-1" name="humour-E" value="1">
+                            <label for="humour-E-1">1</label>
+                            <input type="radio" id="humour-E-2" name="humour-E" value="2">
+                            <label for="humour-E-2">2</label>
+                            <input type="radio" id="humour-E-3" name="humour-E" value="3">
+                            <label for="humour-E-3">3</label>
+                            <input type="radio" id="humour-E-4" name="humour-E" value="4">
+                            <label for="humour-E-4">4</label>
+                            <input type="radio" id="humour-E-5" name="humour-E" value="5">
+                            <label for="humour-E-5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thème 6: Enthousiasme -->
+                <div class="theme">
+                    <div class="theme-title">6. ENTHOUSIASME</div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">A</div>
+                        <div class="statement-text">Je fais juste ce qu'il faut pour m'en sortir</div>
+                        <div class="rating">
+                            <input type="radio" id="enthousiasme-A-1" name="enthousiasme-A" value="1">
+                            <label for="enthousiasme-A-1">1</label>
+                            <input type="radio" id="enthousiasme-A-2" name="enthousiasme-A" value="2">
+                            <label for="enthousiasme-A-2">2</label>
+                            <input type="radio" id="enthousiasme-A-3" name="enthousiasme-A" value="3">
+                            <label for="enthousiasme-A-3">3</label>
+                            <input type="radio" id="enthousiasme-A-4" name="enthousiasme-A" value="4">
+                            <label for="enthousiasme-A-4">4</label>
+                            <input type="radio" id="enthousiasme-A-5" name="enthousiasme-A" value="5">
+                            <label for="enthousiasme-A-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">B</div>
+                        <div class="statement-text">J'aide, j'encourage et complimente les autres pour ce qu'ils veulent faire</div>
+                        <div class="rating">
+                            <input type="radio" id="enthousiasme-B-1" name="enthousiasme-B" value="1">
+                            <label for="enthousiasme-B-1">1</label>
+                            <input type="radio" id="enthousiasme-B-2" name="enthousiasme-B" value="2">
+                            <label for="enthousiasme-B-2">2</label>
+                            <input type="radio" id="enthousiasme-B-3" name="enthousiasme-B" value="3">
+                            <label for="enthousiasme-B-3">3</label>
+                            <input type="radio" id="enthousiasme-B-4" name="enthousiasme-B" value="4">
+                            <label for="enthousiasme-B-4">4</label>
+                            <input type="radio" id="enthousiasme-B-5" name="enthousiasme-B" value="5">
+                            <label for="enthousiasme-B-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">C</div>
+                        <div class="statement-text">Je fais des suggestions positives pour que les choses continuent d'avancer</div>
+                        <div class="rating">
+                            <input type="radio" id="enthousiasme-C-1" name="enthousiasme-C" value="1">
+                            <label for="enthousiasme-C-1">1</label>
+                            <input type="radio" id="enthousiasme-C-2" name="enthousiasme-C" value="2">
+                            <label for="enthousiasme-C-2">2</label>
+                            <input type="radio" id="enthousiasme-C-3" name="enthousiasme-C" value="3">
+                            <label for="enthousiasme-C-3">3</label>
+                            <input type="radio" id="enthousiasme-C-4" name="enthousiasme-C" value="4">
+                            <label for="enthousiasme-C-4">4</label>
+                            <input type="radio" id="enthousiasme-C-5" name="enthousiasme-C" value="5">
+                            <label for="enthousiasme-C-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">D</div>
+                        <div class="statement-text">Je fais ce que je veux et presse les autres d'accepter</div>
+                        <div class="rating">
+                            <input type="radio" id="enthousiasme-D-1" name="enthousiasme-D" value="1">
+                            <label for="enthousiasme-D-1">1</label>
+                            <input type="radio" id="enthousiasme-D-2" name="enthousiasme-D" value="2">
+                            <label for="enthousiasme-D-2">2</label>
+                            <input type="radio" id="enthousiasme-D-3" name="enthousiasme-D" value="3">
+                            <label for="enthousiasme-D-3">3</label>
+                            <input type="radio" id="enthousiasme-D-4" name="enthousiasme-D" value="4">
+                            <label for="enthousiasme-D-4">4</label>
+                            <input type="radio" id="enthousiasme-D-5" name="enthousiasme-D" value="5">
+                            <label for="enthousiasme-D-5">5</label>
+                        </div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-code">E</div>
+                        <div class="statement-text">Je canalise la totalité de mon énergie dans ce que je fais et les autres sont entraînés</div>
+                        <div class="rating">
+                            <input type="radio" id="enthousiasme-E-1" name="enthousiasme-E" value="1">
+                            <label for="enthousiasme-E-1">1</label>
+                            <input type="radio" id="enthousiasme-E-2" name="enthousiasme-E" value="2">
+                            <label for="enthousiasme-E-2">2</label>
+                            <input type="radio" id="enthousiasme-E-3" name="enthousiasme-E" value="3">
+                            <label for="enthousiasme-E-3">3</label>
+                            <input type="radio" id="enthousiasme-E-4" name="enthousiasme-E" value="4">
+                            <label for="enthousiasme-E-4">4</label>
+                            <input type="radio" id="enthousiasme-E-5" name="enthousiasme-E" value="5">
+                            <label for="enthousiasme-E-5">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Calculer mes résultats</button>
+            </div>
+        </form>
+
+        <div id="results" class="results">
+            <h2 class="results-title"><span class="bridge-icon"></span>Vos résultats</h2>
+            
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Thème</th>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>C</th>
+                        <th>D</th>
+                        <th>E</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Décisions</td>
+                        <td id="decisions-A-result">-</td>
+                        <td id="decisions-B-result">-</td>
+                        <td id="decisions-C-result">-</td>
+                        <td id="decisions-D-result">-</td>
+                        <td id="decisions-E-result">-</td>
+                    </tr>
+                    <tr>
+                        <td>Convictions</td>
+                        <td id="convictions-A-result">-</td>
+                        <td id="convictions-B-result">-</td>
+                        <td id="convictions-C-result">-</td>
+                        <td id="convictions-D-result">-</td>
+                        <td id="convictions-E-result">-</td>
+                    </tr>
+                    <tr>
+                        <td>Conflit</td>
+                        <td id="conflit-A-result">-</td>
+                        <td id="conflit-B-result">-</td>
+                        <td id="conflit-C-result">-</td>
+                        <td id="conflit-D-result">-</td>
+                        <td id="conflit-E-result">-</td>
+                    </tr>
+                    <tr>
+                        <td>Émotions</td>
+                        <td id="emotions-A-result">-</td>
+                        <td id="emotions-B-result">-</td>
+                        <td id="emotions-C-result">-</td>
+                        <td id="emotions-D-result">-</td>
+                        <td id="emotions-E-result">-</td>
+                    </tr>
+                    <tr>
+                        <td>Humour</td>
+                        <td id="humour-A-result">-</td>
+                        <td id="humour-B-result">-</td>
+                        <td id="humour-C-result">-</td>
+                        <td id="humour-D-result">-</td>
+                        <td id="humour-E-result">-</td>
+                    </tr>
+                    <tr>
+                        <td>Enthousiasme</td>
+                        <td id="enthousiasme-A-result">-</td>
+                        <td id="enthousiasme-B-result">-</td>
+                        <td id="enthousiasme-C-result">-</td>
+                        <td id="enthousiasme-D-result">-</td>
+                        <td id="enthousiasme-E-result">-</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td>Total</td>
+                        <td id="total-A">-</td>
+                        <td id="total-B">-</td>
+                        <td id="total-C">-</td>
+                        <td id="total-D">-</td>
+                        <td id="total-E">-</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div id="style-result" class="style-result">
+                Votre style de management dominant sera affiché ici
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Test de Style de Management | <span class="bridge-icon"></span>THE PATH TO SUCCESS</p>
+        </footer>
+    </div>
+
+    <script>
+       /* document.getElementById('management-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Récupérer toutes les valeurs du formulaire
+    const formData = new FormData(this);
+    
+    // Envoyer les données via AJAX
+    fetch('save_results.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Afficher les résultats
+            displayResults(data.scores, data.dominantStyle);
+            
+            // Afficher un message de succès
+            const successMessage = document.createElement('div');
+            successMessage.className = 'alert alert-success mt-3';
+            successMessage.textContent = 'Vos résultats ont été enregistrés avec succès!';
+            document.getElementById('results').prepend(successMessage);
+        } else {
+            // Afficher un message d'erreur
+            const errorMessage = document.createElement('div');
+            errorMessage.className = 'alert alert-danger mt-3';
+            errorMessage.textContent = 'Erreur lors de l\'enregistrement: ' + data.message;
+            document.getElementById('results').prepend(errorMessage);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        
+        // Afficher un message d'erreur
+        const errorMessage = document.createElement('div');
+        errorMessage.className = 'alert alert-danger mt-3';
+        errorMessage.textContent = 'Erreur lors de l\'envoi des données';
+        document.getElementById('results').prepend(errorMessage);
+    });
+    
+    // Fonction pour afficher les résultats (à adapter selon votre code existant)
+    function displayResults(scores, dominantStyle) {
+        // Votre code existant pour afficher les résultats
+        // ...
+        
+        // Afficher la section des résultats
+        document.getElementById('results').style.display = 'block';
+        
+        // Faire défiler jusqu'aux résultats
+        document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+    }
+});*/
+        document.getElementById('management-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupérer toutes les valeurs du formulaire
+            const themes = ['decisions', 'convictions', 'conflit', 'emotions', 'humour', 'enthousiasme'];
+            const categories = ['A', 'B', 'C', 'D', 'E'];
+            
+            // Initialiser les totaux
+            const totals = {
+                'A': 0,
+                'B': 0,
+                'C': 0,
+                'D': 0,
+                'E': 0
+            };
+            
+            // Parcourir chaque thème et chaque catégorie pour calculer les totaux
+            themes.forEach(theme => {
+                categories.forEach(category => {
+                    const inputName = `${theme}-${category}`;
+                    const selectedValue = document.querySelector(`input[name="${inputName}"]:checked`);
+                    
+                    if (selectedValue) {
+                        const value = parseInt(selectedValue.value);
+                        totals[category] += value;
+                        
+                        // Afficher la valeur dans le tableau de résultats
+                        document.getElementById(`${theme}-${category}-result`).textContent = value;
+                    } else {
+                        document.getElementById(`${theme}-${category}-result`).textContent = '-';
+                    }
+                });
+            });
+            
+            // Afficher les totaux dans le tableau
+            categories.forEach(category => {
+                document.getElementById(`total-${category}`).textContent = totals[category];
+            });
+            
+            // Déterminer le style dominant
+            let maxScore = 0;
+            let dominantStyle = '';
+            
+            if (totals['A'] > maxScore) {
+                maxScore = totals['A'];
+                dominantStyle = 'laxiste';
+            }
+            if (totals['B'] > maxScore) {
+                maxScore = totals['B'];
+                dominantStyle = 'social';
+            }
+            if (totals['C'] > maxScore) {
+                maxScore = totals['C'];
+                dominantStyle = 'intermediaire';
+            }
+            if (totals['D'] > maxScore) {
+                maxScore = totals['D'];
+                dominantStyle = 'autoritaire';
+            }
+            if (totals['E'] > maxScore) {
+                maxScore = totals['E'];
+                dominantStyle = 'democratique';
+            }
+            
+            // Afficher le résultat
+            const styleResultElement = document.getElementById('style-result');
+            styleResultElement.className = 'style-result style-' + dominantStyle;
+            
+            let styleText = '';
+            switch(dominantStyle) {
+                case 'laxiste':
+                    styleText = 'Votre style de management dominant est : LAXISTE';
+                    break;
+                case 'social':
+                    styleText = 'Votre style de management dominant est : SOCIAL';
+                    break;
+                case 'intermediaire':
+                    styleText = 'Votre style de management dominant est : INTERMÉDIAIRE';
+                    break;
+                case 'autoritaire':
+                    styleText = 'Votre style de management dominant est : AUTORITAIRE';
+                    break;
+                case 'democratique':
+                    styleText = 'Votre style de management dominant est : DÉMOCRATIQUE';
+                    break;
+                default:
+                    styleText = 'Impossible de déterminer votre style de management dominant';
+            }
+            
+            styleResultElement.textContent = styleText;
+            
+            // Afficher la section des résultats
+            document.getElementById('results').style.display = 'block';
+            
+            // Faire défiler jusqu'aux résultats
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pôle Formation - BRIDG'IN SOLUTIONS</title>
+    <meta name="description" content="Découvrez notre catalogue de formations professionnelles certifiantes au Cameroun. Management, leadership, communication, vente et plus.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+.stats-section {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #056839 0%, #028a4d 100%);
+    color: white;
+    text-align: center;
+}
+
+.stats-section .section-title {
+    color: white;
+}
+
+.stats-section .section-title::after {
+    background-color: var(--accent);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+ 
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.stat-item {
+    padding: 1.5rem;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== SECTION FILTRES ===== */
+.filters-section {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    margin-bottom: 3rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.filters-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #2c7fb8, #31a354);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #2c7fb8, #31a354);
+    border-radius: 2px;
+}
+
+.filter-reset {
+    background: none;
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-reset:hover {
+    background-color: #e74c3c;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.2);
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.filter-group {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    background-color: #fafbfc;
+}
+
+.filter-group:hover {
+    border-color: #3498db;
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.1);
+    transform: translateY(-3px);
+}
+
+.filter-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.filter-header i {
+    color: #3498db;
+    font-size: 1.3rem;
+    background-color: rgba(52, 152, 219, 0.1);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+    padding-left: 32px;
+    transition: all 0.2s ease;
+}
+
+.filter-option:hover {
+    transform: translateX(5px);
+}
+
+.filter-option input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    height: 22px;
+    width: 22px;
+    background-color: #ffffff;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-option:hover .checkmark {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.filter-option input:checked ~ .checkmark {
+    background: linear-gradient(135deg, #3498db, #2c7fb8);
+    border-color: #3498db;
+    animation: checkPulse 0.4s ease;
+}
+
+@keyframes checkPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.filter-option input:checked ~ .checkmark::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 3px;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+.filter-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.sort-container {
+    display: flex;
+    align-items: center;
+}
+
+.sort-label {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-right: 15px;
+    font-size: 1rem;
+}
+
+.sort-options {
+    display: flex;
+    gap: 8px;
+}
+
+.sort-btn {
+    background: none;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.sort-btn:hover {
+    border-color: #3498db;
+    color: #3498db;
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+.sort-btn.active {
+    background: linear-gradient(135deg, #3498db, #2c7fb8);
+    border-color: #3498db;
+    color: white;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+}
+
+.sort-btn i {
+    font-size: 0.9rem;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.filter-button {
+    background: linear-gradient(135deg, #3498db, #2c7fb8);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+}
+
+.filter-button.apply {
+    background: linear-gradient(135deg, #31a354, #2c7fb8);
+}
+
+.filter-button.apply:hover {
+    box-shadow: 0 8px 25px rgba(49, 163, 84, 0.3);
+}
+
+/* Version responsive */
+@media (max-width: 768px) {
+    .filters-section {
+        padding: 2rem;
+    }
+    
+    .filters-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .filter-footer {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .sort-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .sort-options {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    
+    .sort-btn {
+        flex: 1;
+        min-width: 120px;
+    }
+    
+    .filter-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .filter-button {
+        flex: 1;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .filters-section {
+        padding: 1.5rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .filter-reset {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .filter-group {
+        padding: 1.2rem;
+    }
+    
+    .filter-header {
+        padding-bottom: 0.8rem;
+    }
+    
+    .filter-header i {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+    
+    .filter-header h3 {
+        font-size: 1rem;
+    }
+    
+    .filter-options {
+        gap: 0.8rem;
+    }
+    
+    .filter-option {
+        padding-left: 28px;
+        font-size: 0.95rem;
+    }
+    
+    .checkmark {
+        height: 20px;
+        width: 20px;
+    }
+    
+    .sort-btn {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .filter-button {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+}
+/* ===== SECTION FILTRES ===== */
+.filters-section {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    margin-bottom: 3rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.filters-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #2c7fb8, #31a354);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #2c7fb8, #31a354);
+    border-radius: 2px;
+}
+
+.filter-reset {
+    background: none;
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-reset:hover {
+    background-color: #e74c3c;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.2);
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.filter-group {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    background-color: #fafbfc;
+}
+
+.filter-group:hover {
+    border-color: #3498db;
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.1);
+    transform: translateY(-3px);
+}
+
+.filter-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.filter-header i {
+    color: #3498db;
+    font-size: 1.3rem;
+    background-color: rgba(52, 152, 219, 0.1);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+    padding-left: 32px;
+    transition: all 0.2s ease;
+}
+
+.filter-option:hover {
+    transform: translateX(5px);
+}
+
+.filter-option input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    height: 22px;
+    width: 22px;
+    background-color: #ffffff;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-option:hover .checkmark {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.filter-option input:checked ~ .checkmark {
+    background: linear-gradient(135deg, #3498db, #2c7fb8);
+    border-color: #3498db;
+    animation: checkPulse 0.4s ease;
+}
+
+@keyframes checkPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.filter-option input:checked ~ .checkmark::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 3px;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+.filter-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.sort-container {
+    display: flex;
+    align-items: center;
+}
+
+.sort-label {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-right: 15px;
+    font-size: 1rem;
+}
+
+.sort-options {
+    display: flex;
+    gap: 8px;
+}
+
+.sort-btn {
+    background: none;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.sort-btn:hover {
+    border-color: #3498db;
+    color: #3498db;
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+.sort-btn.active {
+    background: linear-gradient(135deg, #3498db, #2c7fb8);
+    border-color: #3498db;
+    color: white;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+}
+
+.sort-btn i {
+    font-size: 0.9rem;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.filter-button {
+    background: linear-gradient(135deg, #3498db, #2c7fb8);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+}
+
+.filter-button.apply {
+    background: linear-gradient(135deg, #31a354, #2c7fb8);
+}
+
+.filter-button.apply:hover {
+    box-shadow: 0 8px 25px rgba(49, 163, 84, 0.3);
+}
+
+/* Version responsive */
+@media (max-width: 768px) {
+    .filters-section {
+        padding: 2rem;
+    }
+    
+    .filters-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .filter-footer {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .sort-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .sort-options {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    
+    .sort-btn {
+        flex: 1;
+        min-width: 120px;
+    }
+    
+    .filter-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .filter-button {
+        flex: 1;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .filters-section {
+        padding: 1.5rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .filter-reset {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .filter-group {
+        padding: 1.2rem;
+    }
+    
+    .filter-header {
+        padding-bottom: 0.8rem;
+    }
+    
+    .filter-header i {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+    
+    .filter-header h3 {
+        font-size: 1rem;
+    }
+    
+    .filter-options {
+        gap: 0.8rem;
+    }
+    
+    .filter-option {
+        padding-left: 28px;
+        font-size: 0.95rem;
+    }
+    
+    .checkmark {
+        height: 20px;
+        width: 20px;
+    }
+    
+    .sort-btn {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .filter-button {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+}
+/* 全局变量和基础样式 */
+:root {
+  --primary-blue: #2c7fb8;
+  --primary-green: #31a354;
+  --light-blue: #e6f2ff;
+  --light-green: #e6f7e9;
+  --text-dark: #333;
+  --text-medium: #555;
+  --text-light: #777;
+  --bg-light: #f8f9fa;
+  --border-light: #e0e0e0;
+  --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-medium: 0 6px 12px rgba(0, 0, 0, 0.08);
+  --radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 标题样式 */
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 10px;
+  text-align: center;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.section-title:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+  border-radius: 2px;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-medium);
+  text-align: center;
+  margin-bottom: 40px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 信息卡片样式 */
+.info-card, .auth-reminder {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-light);
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.info-card i, .auth-reminder i {
+  font-size: 1.5rem;
+  margin-right: 15px;
+  color: var(--primary-blue);
+}
+
+.info-card p, .auth-reminder p {
+  margin: 0;
+  color: var(--text-medium);
+}
+
+/* 按钮样式 */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary-blue);
+  color: var(--primary-blue);
+}
+
+.btn-outline:hover {
+  background: var(--primary-blue);
+  color: white;
+}
+
+/* 认证提醒区域 */
+.catalogue-auth {
+  margin-top: 20px;
+}
+
+.auth-reminder {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.auth-reminder .btn {
+  margin-left: auto;
+}
+
+/* 领域网格 */
+.domains-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.domains-title {
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  position: relative;
+  padding-left: 15px;
+}
+
+.domains-title:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 70%;
+  background: linear-gradient(to bottom, var(--primary-blue), var(--primary-green));
+  border-radius: 3px;
+}
+
+/* 领域卡片 */
+.domain-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+  transition: var(--transition);
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(90deg, var(--primary-blue), var(--primary-green)) 1;
+}
+
+.domain-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.domain-header {
+  padding: 20px;
+  background: linear-gradient(135deg, var(--light-blue), var(--light-green));
+  display: flex;
+  align-items: center;
+}
+
+.domain-header i {
+  font-size: 1.8rem;
+  margin-right: 15px;
+  color: var(--primary-blue);
+}
+
+.domain-header h4 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--text-dark);
+}
+
+.domain-content {
+  padding: 20px;
+}
+
+.domain-content p {
+  color: var(--text-medium);
+  margin-bottom: 15px;
+}
+
+.download-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.download-info i {
+  margin-right: 8px;
+  color: var(--primary-green);
+}
+
+.download-count {
+  font-weight: 600;
+  color: var(--primary-blue);
+}
+
+.domain-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.domain-actions .btn {
+  flex: 1;
+  min-width: 100px;
+}
+
+.download-btn {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+  color: white;
+}
+
+.download-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.download-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.request-btn {
+  background: transparent;
+  border: 2px solid var(--primary-green);
+  color: var(--primary-green);
+}
+
+.request-btn:hover {
+  background: var(--primary-green);
+  color: white;
+}
+
+/* 下载历史区域 */
+.download-history {
+  margin-top: 50px;
+}
+
+.history-title {
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  position: relative;
+  padding-left: 15px;
+}
+
+.history-title:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 70%;
+  background: linear-gradient(to bottom, var(--primary-blue), var(--primary-green));
+  border-radius: 3px;
+}
+
+.history-container {
+  background: white;
+  border-radius: var(--radius);
+  padding: 30px;
+  box-shadow: var(--shadow-light);
+}
+
+.history-empty {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-light);
+}
+
+.history-empty i {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: var(--primary-blue);
+  opacity: 0.7;
+}
+
+/* 模态框样式 */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: white;
+  border-radius: var(--radius);
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-medium);
+  animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: var(--primary-blue);
+  font-size: 1.5rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-light);
+  transition: var(--transition);
+}
+
+.modal-close:hover {
+  color: var(--text-dark);
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--primary-blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(44, 127, 184, 0.2);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* 目录查看器 */
+.catalogue-viewer {
+  background: var(--bg-light);
+  border-radius: var(--radius);
+  padding: 30px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.catalogue-placeholder i {
+  font-size: 3rem;
+  color: var(--primary-blue);
+  margin-bottom: 15px;
+}
+
+.catalogue-placeholder p {
+  margin: 5px 0;
+  color: var(--text-medium);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.download-modal-btn {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+  color: white;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .domains-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .domain-actions {
+    flex-direction: column;
+  }
+  
+  .domain-actions .btn {
+    width: 100%;
+  }
+  
+  .auth-reminder {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .auth-reminder .btn {
+    margin-top: 15px;
+    margin-left: 0;
+  }
+  
+  .modal-content {
+    width: 95%;
+    margin: 20px;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .form-actions .btn {
+    width: 100%;
+  }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+               <div class="logo">
+                    <img src="./image/logo bridgin.png" alt="BRIDG'IN SOLUTIONS" class="logo-img">
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Accueil</a></li>
+                    <li class="nav-dropdown">
+                    <a href="formation.html" class="nav-link">Formations<i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#methodology-section">Notre méthodologie</a></li>
+                        <li><a href="#section">Nos domaines de formation</a></li>
+                        <li><a href="#catalogue-section">Catalogues</a></li>
+                        <li><a href="#testimonials">Retour client</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="conseil.html" class="nav-link">Conseil</a></li>
+                    <li><a href="dynamique.html" class="nav-link">Dynamique d'équipe</a></li>
+                    <li><a href="experience.html" class="nav-link">Expérience</a></li>
+                    <li><a href="apropos.html" class="nav-link">À Propos</a></li>
+                    <li><a href="ressources.html" class="nav-link">Ressources</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="espace-client.html" class="nav-link">espace client</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-subtitle">
+                    Des programmes de formation sur mesure, évolutives et adaptées à tous les niveaux de responsabilité de votre organisation. 
+                </p>
+                <div class="hero-cta">
+                    <a href="#catalogue" class="btn">Explorer le catalogue</a>
+                    <a href="contact.html" class="btn btn-outline">Demande de devis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notre Méthodologie -->
+<section class="section methodology-section" id="methodology-section">
+    <div class="container">
+        <h2 class="section-title">Notre Méthodologie</h2>
+        <p class="section-subtitle">
+            Une approche structurée en 3 étapes pour garantir l'efficacité de nos formations
+        </p>
+        
+        <div class="methodology-diagram">
+            <div class="main-steps">
+                <!-- Étape 1 : Préparation -->
+                <div class="main-step">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <h3>Préparation</h3>
+                    </div>
+                    <div class="step-content">
+                        <ul>
+                            <li>Réalisation d'un état des lieux : entretiens, (auto)évaluations et recueil des attentes</li>
+                            <li>Réunion de cadrage avec vos équipes</li>
+                            <li>Réalisation des supports de la première vague de formation</li>                                                                  <li>Rédaction d'un rapport de restitution et recommandations initiales</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Étape 2 : Réalisation des sessions de formations -->
+                <div class="main-step">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <h3>Réalisation des sessions de formations</h3>
+                    </div>
+                    <div class="step-content">
+                        <ul>
+                            <li>Apports méthodologiques, outils et bonnes pratiques pour chaque module</li>
+                            <li>Exercices d'ancrage intersessions pour appliquer les acquis dans le quotidien professionnel</li>
+                            <li>Autoévaluations et enquêtes de satisfaction</li>
+                            <li>Remise des attestations de participation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Étape 3 : Accompagnement post-formation-->
+                <div class="main-step">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <h3>Accompagnement post-formation</h3>
+                    </div>
+                    <div class="step-content">
+                        <ul>
+                            <li>Envoi des supports et correction des exercices</li>
+                            <li>Suivi et assistance sur 2 mois (SAV)Coaching personnalisé en option</li>
+                            <li>Rapport final avec recommandations et mesure d'impact « à froid »</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flèches de connexion -->
+            <div class="connection-flow">
+                <div class="connection-arrow arrow-1"></div>
+                <div class="connection-arrow arrow-2"></div>
+            </div>
+        </div>
+    </div>
+</section> 
+    <!-- Filtres de formation -->
+            <section class="filters-section">
+            <div class="section-header">
+                <h2 class="section-title">Filtrer les formations</h2>
+                <button class="filter-reset">Tout effacer</button>
+            </div>
+            
+            <div class="filters-grid">
+                <!-- Filtre par domaine -->
+                <div class="filter-group">
+                    <div class="filter-header">
+                        <i class="fas fa-folder-open"></i>
+                        <h3>Domaine</h3>
+                    </div>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" name="domaine" value="management-capital-humain">
+                            <span class="checkmark"></span>
+                            Management Capital Humain
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="domaine" value="strategie-gouvernance">
+                            <span class="checkmark"></span>
+                            Stratégie & Gouvernance
+                        </label>
+                        <!-- Autres options de domaine -->
+                    </div>
+                </div>
+                
+                <!-- Filtre par format -->
+                <div class="filter-group">
+                    <div class="filter-header">
+                        <i class="fas fa-laptop"></i>
+                        <h3>Format</h3>
+                    </div>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" name="format" value="presentiel">
+                            <span class="checkmark"></span>
+                            Présentiel
+                        </label>
+                        <label class="filter-option">
+                        <input type="checkbox" name="format" value="presentiel">
+                            <span class="checkmark"></span>
+                            En ligne 
+                        </label>
+                        <label class="filter-option">
+                        <input type="checkbox" name="format" value="presentiel">
+                            <span class="checkmark"></span>
+                            Hybride
+                        </label>
+                        <!-- Autres options de format -->
+                    </div>
+                </div>
+                
+                <!-- Filtre par niveau -->
+                <div class="filter-group">
+                    <div class="filter-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Niveau</h3>
+                    </div>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" name="niveau" value="initiation">
+                            <span class="checkmark"></span>
+                            Initiale
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="niveau" value="initiation">
+                            <span class="checkmark"></span>
+                            Intermédiaire
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="niveau" value="initiation">
+                            <span class="checkmark"></span>
+                            Perfectionnement
+                        </label>
+
+                        <!-- Autres options de niveau -->
+                    </div>
+                </div>
+                
+                <!-- Filtre par objectif -->
+                <div class="filter-group">
+                    <div class="filter-header">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>But</h3>
+                    </div>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" name="objectif" value="evolution-carriere">
+                            <span class="checkmark"></span>
+                            Évolution de carrière
+                        </label>
+                        <!-- Autres options d'objectif -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-actions">
+                <button class="filter-button apply">Appliquer les filtres</button>
+            </div>
+            <div class="sort-options">
+                    <label for="sort">Trier par :</label>
+                    <select id="sort" class="sort-select">
+                        <option value="date">Date</option>
+                        <option value="duree">Durée</option>
+                        <option value="popularite">Popularité</option>
+                    </select>
+                </div>
+        </section>
+    <!-- Section Notre Catalogue -->
+<section class="catalogue-section" id="catalogue-section">
+    <div class="container">
+        <h2 class="section-title">Notre catalogue</h2>
+        <p class="section-subtitle">
+            Consultez nos catalogues de formations classés par domaine
+        </p>
+        
+        <div class="catalogue-access">
+            <div class="access-info">
+                <div class="info-card">
+                    <i class="fas fa-info-circle"></i>
+                    <p>En tant qu'utilisateur enregistré, vous pouvez télécharger jusqu'à 1 catalogue par domaine. Pour tout téléchargement supplémentaire, une validation manuelle est requise.</p>
+                </div>
+            </div>
+            
+            <div class="catalogue-auth">
+                <div class="auth-reminder">
+                    <i class="fas fa-lock"></i>
+                    <p>Veuillez vous connecter pour accéder aux catalogues</p>
+                    <a href="espace-client.html" class="btn btn-outline">Se connecter</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="catalogue-domains">
+            <h3 class="domains-title">Catalogues par domaine</h3>
+            <div class="domains-grid">
+                <!-- Domaine 1 -->
+                <div class="domain-card">
+                    <div class="domain-header">
+                        <i class="fas fa-users-cog"></i>
+                        <h4>Management Capital Humain</h4>
+                    </div>
+                    <div class="domain-content">
+                        <p>Découvrez nos formations en management d'équipe, leadership et développement des compétences.</p>
+                        <div class="download-info">
+                            <i class="fas fa-download"></i>
+                            <span>Téléchargements disponibles: <span class="download-count">1/1</span></span>
+                        </div>
+                        <div class="domain-actions">
+                            <button class="btn btn-outline view-btn" data-domain="management">Consulter</button>
+                            <button class="btn download-btn" data-domain="management" disabled>
+                                <i class="fas fa-download"></i> Télécharger
+                            </button>
+                            <button class="btn request-btn" data-domain="management">
+                                <i class="fas fa-file-alt"></i> Demander l'accès
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Domaine 2 -->
+                <div class="domain-card">
+                    <div class="domain-header">
+                        <i class="fas fa-bullseye"></i>
+                        <h4>Stratégie & Gouvernance</h4>
+                    </div>
+                    <div class="domain-content">
+                        <p>Explorez nos formations en planification stratégique, gouvernance d'entreprise et prise de décision.</p>
+                        <div class="download-info">
+                            <i class="fas fa-download"></i>
+                            <span>Téléchargements disponibles: <span class="download-count">0/1</span></span>
+                        </div>
+                        <div class="domain-actions">
+                            <button class="btn btn-outline view-btn" data-domain="strategie">Consulter</button>
+                            <button class="btn download-btn" data-domain="strategie">
+                                <i class="fas fa-download"></i> Télécharger
+                            </button>
+                            <button class="btn request-btn" data-domain="strategie">
+                                <i class="fas fa-file-alt"></i> Demander l'accès
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Domaine 3 -->
+                <div class="domain-card">
+                    <div class="domain-header">
+                        <i class="fas fa-comments"></i>
+                        <h4>Communication & Relations Interpersonnelles</h4>
+                    </div>
+                    <div class="domain-content">
+                        <p>Améliorez vos compétences en communication, gestion des conflits et intelligence émotionnelle.</p>
+                        <div class="download-info">
+                            <i class="fas fa-download"></i>
+                            <span>Téléchargements disponibles: <span class="download-count">1/1</span></span>
+                        </div>
+                        <div class="domain-actions">
+                            <button class="btn btn-outline view-btn" data-domain="communication">Consulter</button>
+                            <button class="btn download-btn" data-domain="communication" disabled>
+                                <i class="fas fa-download"></i> Télécharger
+                            </button>
+                            <button class="btn request-btn" data-domain="communication">
+                                <i class="fas fa-file-alt"></i> Demander l'accès
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Domaine 4 -->
+                <div class="domain-card">
+                    <div class="domain-header">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <h4>Gestion Administrative</h4>
+                    </div>
+                    <div class="domain-content">
+                        <p>Maîtrisez les outils et techniques pour une gestion administrative efficace et productive.</p>
+                        <div class="download-info">
+                            <i class="fas fa-download"></i>
+                            <span>Téléchargements disponibles: <span class="download-count">0/1</span></span>
+                        </div>
+                        <div class="domain-actions">
+                            <button class="btn btn-outline view-btn" data-domain="administratif">Consulter</button>
+                            <button class="btn download-btn" data-domain="administratif">
+                                <i class="fas fa-download"></i> Télécharger
+                            </button>
+                            <button class="btn request-btn" data-domain="administratif">
+                                <i class="fas fa-file-alt"></i> Demander l'accès
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Domaine 5 -->
+                <div class="domain-card">
+                    <div class="domain-header">
+                        <i class="fas fa-handshake"></i>
+                        <h4>Vente & Business Développement</h4>
+                    </div>
+                    <div class="domain-content">
+                        <p>Développez vos techniques de vente, relation client et fidélisation de la clientèle.</p>
+                        <div class="download-info">
+                            <i class="fas fa-download"></i>
+                            <span>Téléchargements disponibles: <span class="download-count">1/1</span></span>
+                        </div>
+                        <div class="domain-actions">
+                            <button class="btn btn-outline view-btn" data-domain="vente">Consulter</button>
+                            <button class="btn download-btn" data-domain="vente" disabled>
+                                <i class="fas fa-download"></i> Télécharger
+                            </button>
+                            <button class="btn request-btn" data-domain="vente">
+                                <i class="fas fa-file-alt"></i> Demander l'accès
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Domaine 6 -->
+                <div class="domain-card">
+                    <div class="domain-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Supply Chain Management</h4>
+                    </div>
+                    <div class="domain-content">
+                        <p>Optimisez votre chaîne logistique, gestion des stocks et processus d'approvisionnement.</p>
+                        <div class="download-info">
+                            <i class="fas fa-download"></i>
+                            <span>Téléchargements disponibles: <span class="download-count">0/1</span></span>
+                        </div>
+                        <div class="domain-actions">
+                            <button class="btn btn-outline view-btn" data-domain="supply">Consulter</button>
+                            <button class="btn download-btn" data-domain="supply">
+                                <i class="fas fa-download"></i> Télécharger
+                            </button>
+                            <button class="btn request-btn" data-domain="supply">
+                                <i class="fas fa-file-alt"></i> Demander l'accès
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Historique des téléchargements -->
+        <div class="download-history">
+            <h3 class="history-title">Historique des téléchargements</h3>
+            <div class="history-container">
+                <div class="history-empty">
+                    <i class="fas fa-history"></i>
+                    <p>Vous n'avez aucun téléchargement dans votre historique</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de demande d'accès -->
+    <div id="accessRequestModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Demande d'accès supplémentaire</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="accessRequestForm">
+                    <div class="form-group">
+                        <label class="form-label">Domaine</label>
+                        <input type="text" id="requestDomain" class="form-input" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Raison de la demande</label>
+                        <textarea id="requestReason" class="form-textarea" rows="4" placeholder="Expliquez pourquoi vous avez besoin d'un accès supplémentaire à ce catalogue..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Votre email</label>
+                        <input type="email" id="requestEmail" class="form-input" placeholder="votre.email@example.com" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline modal-cancel">Annuler</button>
+                        <button type="submit" class="btn">Envoyer la demande</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de consultation du catalogue -->
+    <div id="catalogueViewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="catalogueViewTitle">Catalogue</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="catalogue-viewer">
+                    <div class="catalogue-placeholder">
+                        <i class="fas fa-file-pdf"></i>
+                        <p>Visualisation du catalogue</p>
+                        <p>Le contenu du catalogue s'affichera ici</p>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline modal-cancel">Fermer</button>
+                    <button type="button" class="btn download-modal-btn">
+                        <i class="fas fa-download"></i> Télécharger
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Catégories de formation -->
+    <section class="section" id="section">
+        <div class="container">
+            <h2 class="section-title">Nos domaines de formation</h2>
+            <p class="section-subtitle">
+                Notre proposition de valeur en formation allie….. Des Soft-skills pour agir sur les comportements, et des Hard-skills pour renforcer les compétences «Métiers» 
+            </p>
+            
+            <div class="cards-grid">
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fas fa-users-cog" style="color: var(--primary-green); font-size: 2rem; margin-bottom: 10px;"></i>
+                            Stratégie & Gouvernance
+                        </h3>
+                        <p class="card-description">
+                            Gestion des talents, développement des compétences, management d'équipe et transformation RH.
+                        </p>
+                        <div class="card-meta">
+                            <span>12 formations</span>
+                            <a href="#" class="btn btn-outline">Explorer</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fas fa-bullseye" style="color: var(--primary-blue); font-size: 2rem; margin-bottom: 10px;"></i>
+                            Management et efficience des organisations
+                        </h3>
+                        <p class="card-description">
+                            Planification stratégique, gouvernance d'entreprise, prise de décision et pilotage de la performance.
+                        </p>
+                        <div class="card-meta">
+                            <span>8 formations</span>
+                            <a href="#" class="btn btn-outline">Explorer</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fas fa-comments" style="color: var(--primary-green); font-size: 2rem; margin-bottom: 10px;"></i>
+                             Management du Capital humain
+                        </h3>
+                        <p class="card-description">
+                            Communication efficace, gestion des conflits, intelligence émotionnelle et négociation.
+                        </p>
+                        <div class="card-meta">
+                            <span>10 formations</span>
+                            <a href="#" class="btn btn-outline">Explorer</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fas fa-file-invoice-dollar" style="color: var(--primary-blue); font-size: 2rem; margin-bottom: 10px;"></i>
+                            Commerciale et busines développement
+                        </h3>
+                        <p class="card-description">
+                            Gestion administrative, organisation du travail, productivité et outils bureautiques avancés.
+                        </p>
+                        <div class="card-meta">
+                            <span>7 formations</span>
+                            <a href="#" class="btn btn-outline">Explorer</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fas fa-handshake" style="color: var(--primary-green); font-size: 2rem; margin-bottom: 10px;"></i>
+                            De l'expérience à Excellence client
+                        </h3>
+                        <p class="card-description">
+                            Techniques de vente, relation client, service client et fidélisation de la clientèle.
+                        </p>
+                        <div class="card-meta">
+                            <span>9 formations</span>
+                            <a href="#" class="btn btn-outline">Explorer</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fas fa-chart-line" style="color: var(--primary-blue); font-size: 2rem; margin-bottom: 10px;"></i>
+                            Supply Chain Management 
+                        </h3>
+                        <p class="card-description">
+                            Analyse financière, gestion budgétaire, contrôle de gestion et finance pour non-financiers.
+                        </p>
+                        <div class="card-meta">
+                            <span>6 formations</span>
+                            <a href="#" class="btn btn-outline">Explorer</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fa-solid fa-user-tie" style="color: var(--primary-blue); font-size: 2rem; margin-bottom: 10px;"></i>
+                            Gestion Administrative 
+                        </h3>
+                        <p class="card-description">
+                            Analyse financière, gestion budgétaire, contrôle de gestion et finance pour non-financiers.
+                        </p>
+                        <div class="card-meta">
+                            <span>7 formations</span>
+                            <a href="#" class="btn btn-outline">Explorer</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fa-solid fa-tty" style="color: var(--primary-blue); font-size: 2rem; margin-bottom: 10px;"></i>
+                            Communication & Relations interpersonnelles 
+                        </h3>
+                        <p class="card-description">
+                            Analyse financière, gestion budgétaire, contrôle de gestion et finance pour non-financiers.
+                        </p>
+                        <div class="card-meta">
+                            <span>6 formations</span>
+                            <a href="#" class="btn btn-outline">Explorer</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 class="card-title">
+                            <i class="fa-solid fa-laptop" style="color: var(--primary-blue); font-size: 2rem; margin-bottom: 10px;"></i>
+                            Bureautique
+                        </h3>
+                        <p class="card-description">
+                            Analyse financière, gestion budgétaire, contrôle de gestion et finance pour non-financiers.
+                        </p>
+                        <div class="card-meta">
+                            <span>6 formations</span>
+                            <a href="#" class="btn btn-outline">Explorer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inscription directe -->
+
+    <!-- Testimonials Section -->
+<section class="testimonials" id="testimonials">
+    <div class="container">
+        <div class="section-title">
+            <h2>Ils nous font confiance</h2>
+        </div>
+        <div class="testimonial-horizontal">
+            <div class="testimonial-slider">
+                <div class="testimonial-item">
+                    <p class="testimonial-text">"La formation en leadership a transformé ma manière de manager mon équipe avec des résultats concrets dès le premier mois."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">J</div>
+                        <div>
+                            <p class="author-name">Jordan</p>
+                            <p class="author-position">Responsable RH</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <p class="testimonial-text">"L'accompagnement stratégique nous a permis de restructurer efficacement notre département RH."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">J</div>
+                        <div>
+                            <p class="author-name">Jessy</p>
+                            <p class="author-position">DRH</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <p class="testimonial-text">"Les séminaires team building ont considérablement amélioré la cohésion de nos équipes."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">O</div>
+                        <div>
+                            <p class="author-name">Odyssée</p>
+                            <p class="author-position">Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="testimonial-nav">
+    <button id="testimonial-prev"><i class="fas fa-chevron-left"></i></button>
+    <button id="testimonial-next"><i class="fas fa-chevron-right"></i></button>
+</div>
+</section>
+   
+    <!-- Section Chiffres clés -->
+    <section class="stats-section" aria-labelledby="key-figures">
+        <div class="container">
+            <h2 id="key-figures" class="section-title">BRIDG'IN en chiffres</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="95">0</div>
+                    <div class="stat-label">taux de satisfaction client</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="1200">0</div>
+                    <div class="stat-label">Ppersonnes formés depuis 2023</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-label">personnes et Pays couvert</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo">
+                        <img src="./image/logo bridgin.png" alt="BRIDG'IN SOLUTIONS" class="logo-img">
+                    </div>
+                    <p style="color: #d1d5db; margin-bottom: 20px;">
+                        Notre ambition est votre réussite. Nous vous accompagnons dans le développement de vos compétences et la transformation de votre organisation.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="formation.html">Formations</a></li>
+                        <li><a href="conseil.html">Conseil</a></li>
+                        <li><a href="dynamique.html">Dynamique d'équipe</a></li>
+                        <li><a href="experience.html">Expérience apprenant</a></li>
+                        <li><a href="apropos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Formations par domaine</h3>
+                    <ul>
+                        <li><a href="#">Management</a></li>
+                        <li><a href="#">Communication</a></li>
+                        <li><a href="#">Vente</a></li>
+                        <li><a href="#">Gestion Administrative</a></li>
+                        <li><a href="#">Finance</a></li>
+                        <li><a href="#">Bureautique</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul style="color: #d1d5db;">
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary-green);"></i>contact@bridgincorp.com</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary-green);"></i>+237 677 11 47 58</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary-green);"></i>Douala, Cameroun</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary-green);"></i>Yaoundé, Cameroun</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 BRIDG'IN SOLUTIONS. Tous droits réservés.</p>
+                <div class="footer-bottom-links">
+                    <a href="mentions-legales.html">Mentions légales</a>
+                    <a href="politique-confidentialite.html">Politique de confidentialité</a>
+                    <a href="plan-site.html">Plan du site</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Barre d'aide flottante -->
+    <div class="help-bar">
+        <button class="help-button">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="help-options">
+            <div class="help-option" data-help="chat">
+                <i class="fas fa-comment"></i>
+                <span>Chat en direct</span>
+            </div>
+            <div class="help-option" data-help="call">
+                <i class="fas fa-phone"></i>
+                <span>Être rappelé</span>
+            </div>
+            <div class="help-option" data-help="whatsapp">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

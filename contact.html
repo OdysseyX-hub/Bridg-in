@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - BRIDG'IN SOLUTIONS</title>
+    <meta name="description" content="Contactez BRIDG'IN SOLUTIONS - Formulaire de contact, prise de rendez-vous et coordonnées pour vos besoins en formation, conseil et team building.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <img src="./image/logo bridgin.png" alt="BRIDG'IN SOLUTIONS" class="logo-img">
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Accueil</a></li>
+                    <li><a href="formation.html" class="nav-link">Formations</a></li>
+                    <li><a href="conseil.html" class="nav-link">Conseil</a></li>
+                    <li><a href="dynamique.html" class="nav-link">Dynamique d'équipe</a></li>
+                    <li><a href="experience.html" class="nav-link">Expérience</a></li>
+                    <li><a href="apropos.html" class="nav-link">À Propos</a></li>
+                    <li><a href="ressources.html" class="nav-link">Ressources</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="espace-client.html" class="nav-link">espace client</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Contactez-nous</h1>
+                <p class="hero-subtitle">
+                    Nous sommes à votre disposition pour répondre à toutes vos questions et vous accompagner dans vos projets de formation, conseil ou team building.
+                </p>
+                <div class="hero-cta">
+                    <a href="#formulaire" class="btn">Envoyer un message</a>
+                    <a href="#rendezvous" class="btn btn-outline">Prendre rendez-vous</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coordonnées et informations -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Nos coordonnées</h2>
+            <p class="section-subtitle">
+                Différentes façons de nous contacter selon vos besoins
+            </p>
+            
+            <div class="cards-grid">
+                <div class="card animate-on-scroll">
+                    <div class="card-content" style="text-align: center;">
+                        <i class="fas fa-map-marker-alt" style="color: var(--primary-green); font-size: 3rem; margin-bottom: 15px;"></i>
+                        <h3 class="card-title">Nos bureaux</h3>
+                        <p class="card-description">
+                            <strong>Douala</strong><br>
+                            Quartier Bonanjo, Immeuble<br>
+                            Place du Gouvernement<br>
+                            <br>
+                            <strong>Yaoundé</strong><br>
+                            Quartier Bastos, Rue des Ministères<br>
+                            Face à l'Ambassade de France
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content" style="text-align: center;">
+                        <i class="fas fa-phone" style="color: var(--primary-blue); font-size: 3rem; margin-bottom: 15px;"></i>
+                        <h3 class="card-title">Par téléphone</h3>
+                        <p class="card-description">
+                            <strong>Douala</strong><br>
+                            +237 677 11 47 58<br>
+                            <br>
+                            <strong>Yaoundé</strong><br>
+                            +237 691 78 64 67<br>
+                            <br>
+                            <em>Lun-Ven : 8h30 - 17h30</em>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content" style="text-align: center;">
+                        <i class="fas fa-envelope" style="color: var(--primary-green); font-size: 3rem; margin-bottom: 15px;"></i>
+                        <h3 class="card-title">Par email</h3>
+                        <p class="card-description">
+                            <strong>Informations générales</strong><br>
+                            contact@bridgincorp.com<br>
+                            <br>
+                            <strong>Partenariats</strong><br>
+                            partenariats@bridgincorp.com<br>
+                            <br>
+                            <strong>Réponse sous 24h</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulaire de contact -->
+    <section id="formulaire" class="section" style="background-color: var(--light-gray);">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h2 class="section-title">Formulaire de contact</h2>
+                <p class="section-subtitle">
+                    Remplissez ce formulaire et nous vous répondrons dans les plus brefs délais
+                </p>
+                
+                <form id="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Prénom *</label>
+                            <input type="text" class="form-input" name="prenom" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nom *</label>
+                            <input type="text" class="form-input" name="nom" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-input" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Téléphone *</label>
+                            <input type="tel" class="form-input" name="telephone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Objet *</label>
+                        <select class="form-select" name="objet" required>
+                            <option value="">Sélectionnez un objet</option>
+                            <option value="information">Demande d'information</option>
+                            <option value="devis">Demande de devis</option>
+                            <option value="formation">Inscription formation</option>
+                            <option value="conseil">Mission de conseil</option>
+                            <option value="teambuilding">Activité team building</option>
+                            <option value="partenariat">Proposition de partenariat</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Message *</label>
+                        <textarea class="form-textarea" name="message" rows="6" placeholder="Décrivez votre demande ou votre besoin en détail..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" name="newsletter" class="form-checkbox" checked style="margin-right: 8px;">
+                            Je souhaite recevoir les actualités de BRIDG'IN SOLUTIONS
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">
+                        Envoyer ma demande
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prise de rendez-vous -->
+    <section id="rendezvous" class="section">
+        <div class="container">
+            <h2 class="section-title">Prenez rendez-vous directement</h2>
+            <p class="section-subtitle">
+                Choisissez le créneau qui vous convient pour un échange avec notre équipe
+            </p>
+            
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary-green);">
+                            <i class="fas fa-calendar-alt" style="font-size: 2rem; margin-right: 10px;"></i>
+                            Calendrier de réservation
+                        </h3>
+                        
+                        <div style="text-align: center; margin-bottom: 30px;">
+                            <p style="color: var(--secondary-gray); margin-bottom: 20px;">
+                                Sélectionnez le type de rendez-vous et choisissez votre créneau disponible
+                            </p>
+                            
+                            <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;">
+                                <button class="btn btn-outline" style="padding: 10px 20px;">
+                                    <i class="fas fa-phone" style="margin-right: 8px;"></i>
+                                    15 min - Échange téléphonique
+                                </button>
+                                <button class="btn btn-outline" style="padding: 10px 20px;">
+                                    <i class="fas fa-video" style="margin-right: 8px;"></i>
+                                    30 min - Visioconférence
+                                </button>
+                                <button class="btn btn-outline" style="padding: 10px 20px;">
+                                    <i class="fas fa-users" style="margin-right: 8px;"></i>
+                                    1h - Réunion en présentiel
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div style="background-color: var(--light-gray); padding: 30px; border-radius: var(--border-radius); text-align: center;">
+                            <h4 style="margin-bottom: 20px; color: var(--primary-black);">Disponibilités cette semaine</h4>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 20px;">
+                                <div style="padding: 15px; background-color: var(--white); border-radius: var(--border-radius); cursor: pointer; border: 2px solid transparent;" onmouseover="this.style.borderColor='var(--primary-green)'" onmouseout="this.style.borderColor='transparent'">
+                                    <div style="font-weight: 600;">Lun 18 Mars</div>
+                                    <div style="color: var(--secondary-gray); font-size: 0.9rem;">14h - 15h</div>
+                                </div>
+                                <div style="padding: 15px; background-color: var(--white); border-radius: var(--border-radius); cursor: pointer; border: 2px solid transparent;" onmouseover="this.style.borderColor='var(--primary-green)'" onmouseout="this.style.borderColor='transparent'">
+                                    <div style="font-weight: 600;">Mar 19 Mars</div>
+                                    <div style="color: var(--secondary-gray); font-size: 0.9rem;">10h - 11h</div>
+                                </div>
+                                <div style="padding: 15px; background-color: var(--white); border-radius: var(--border-radius); cursor: pointer; border: 2px solid transparent;" onmouseover="this.style.borderColor='var(--primary-green)'" onmouseout="this.style.borderColor='transparent'">
+                                    <div style="font-weight: 600;">Mer 20 Mars</div>
+                                    <div style="color: var(--secondary-gray); font-size: 0.9rem;">16h - 17h</div>
+                                </div>
+                                <div style="padding: 15px; background-color: var(--white); border-radius: var(--border-radius); cursor: pointer; border: 2px solid transparent;" onmouseover="this.style.borderColor='var(--primary-green)'" onmouseout="this.style.borderColor='transparent'">
+                                    <div style="font-weight: 600;">Jeu 21 Mars</div>
+                                    <div style="color: var(--secondary-gray); font-size: 0.9rem;">09h - 10h</div>
+                                </div>
+                                <div style="padding: 15px; background-color: var(--white); border-radius: var(--border-radius); cursor: pointer; border: 2px solid transparent;" onmouseover="this.style.borderColor='var(--primary-green)'" onmouseout="this.style.borderColor='transparent'">
+                                    <div style="font-weight: 600;">Ven 22 Mars</div>
+                                    <div style="color: var(--secondary-gray); font-size: 0.9rem;">15h - 16h</div>
+                                </div>
+                                <div style="padding: 15px; background-color: var(--white); border-radius: var(--border-radius); cursor: pointer; border: 2px solid transparent;" onmouseover="this.style.borderColor='var(--primary-green)'" onmouseout="this.style.borderColor='transparent'">
+                                    <div style="font-weight: 600;">Ven 22 Mars</div>
+                                    <div style="color: var(--secondary-gray); font-size: 0.9rem;">17h - 18h</div>
+                                </div>
+                            </div>
+                            
+                            <p style="color: var(--secondary-gray); font-size: 0.9rem; font-style: italic;">
+                                <i class="fas fa-info-circle" style="margin-right: 5px;"></i>
+                                Cliquez sur un créneau pour réserver. Une confirmation vous sera envoyée par email.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Devenir formateur/partenaire -->
+    <section class="section" style="background-color: var(--light-gray);">
+        <div class="container">
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <h2 class="section-title">Devenir formateur ou partenaire</h2>
+                <p class="section-subtitle">
+                    Vous êtes expert dans votre domaine et souhaitez rejoindre notre réseau ?
+                </p>
+                
+                <div class="card animate-on-scroll" style="margin-top: 40px;">
+                    <div class="card-content">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 20px;">Rejoignez notre équipe d'experts</h3>
+                        <p style="font-size: 1.1rem; line-height: 1.6; color: var(--secondary-gray); margin-bottom: 30px;">
+                            Nous recherchons des professionnels passionnés pour enrichir notre offre d'accompagnement. 
+                            Si vous avez une expertise reconnue en formation, en conseil ou en animation d'équipe, 
+                            nous serions ravis d'échanger avec vous.
+                        </p>
+                        
+                        <a href="#" class="btn btn-blue" style="margin-right: 15px;">
+                            <i class="fas fa-user-plus" style="margin-right: 10px;"></i>
+                            Devenir formateur
+                        </a>
+                        <a href="#" class="btn">
+                            <i class="fas fa-handshake" style="margin-right: 10px;"></i>
+                            Devenir partenaire
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carte -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Nous trouver</h2>
+            <p class="section-subtitle">
+                Localisez facilement nos bureaux à Douala et Yaoundé
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px;">
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 style="color: var(--primary-green); margin-bottom: 15px;">Bureau de Douala</h3>
+                        <div style="height: 200px; background-color: var(--light-gray); border-radius: var(--border-radius); margin-bottom: 15px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: var(--primary-green);"></i>
+                        </div>
+                        <p style="color: var(--secondary-gray); margin-bottom: 10px;">
+                            <i class="fas fa-map-marker-alt" style="margin-right: 8px; color: var(--primary-green);"></i>
+                            Quartier Bonanjo, Immeuble Place du Gouvernement
+                        </p>
+                        <p style="color: var(--secondary-gray); margin-bottom: 10px;">
+                            <i class="fas fa-phone" style="margin-right: 8px; color: var(--primary-green);"></i>
+                            +237 677 11 47 58
+                        </p>
+                        <p style="color: var(--secondary-gray);">
+                            <i class="fas fa-clock" style="margin-right: 8px; color: var(--primary-green);"></i>
+                            Lun-Ven : 8h30 - 17h30
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card animate-on-scroll">
+                    <div class="card-content">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 15px;">Bureau de Yaoundé</h3>
+                        <div style="height: 200px; background-color: var(--light-gray); border-radius: var(--border-radius); margin-bottom: 15px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: var(--primary-blue);"></i>
+                        </div>
+                        <p style="color: var(--secondary-gray); margin-bottom: 10px;">
+                            <i class="fas fa-map-marker-alt" style="margin-right: 8px; color: var(--primary-blue);"></i>
+                            Quartier Bastos, Rue des Ministères, Face à l'Ambassade de France
+                        </p>
+                        <p style="color: var(--secondary-gray); margin-bottom: 10px;">
+                            <i class="fas fa-phone" style="margin-right: 8px; color: var(--primary-blue);"></i>
+                            +237 691 78 64 67
+                        </p>
+                        <p style="color: var(--secondary-gray);">
+                            <i class="fas fa-clock" style="margin-right: 8px; color: var(--primary-blue);"></i>
+                            Lun-Ven : 8h30 - 17h30
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo">
+                        <img src="./image/logo bridgin.png" alt="BRIDG'IN SOLUTIONS" class="logo-img">
+                    </div>
+                    <p style="color: #d1d5db; margin-bottom: 20px;">
+                        Notre ambition est votre réussite. Nous vous accompagnons dans le développement de vos compétences et la transformation de votre organisation.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="formation.html">Formations</a></li>
+                        <li><a href="conseil.html">Conseil</a></li>
+                        <li><a href="dynamique.html">Dynamique d'équipe</a></li>
+                        <li><a href="experience.html">Expérience apprenant</a></li>
+                        <li><a href="apropos.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="formation.html">Formations professionnelles</a></li>
+                        <li><a href="conseil.html">Conseil stratégique</a></li>
+                        <li><a href="dynamique.html">Team building</a></li>
+                        <li><a href="experience.html">Expérience apprenant</a></li>
+                        <li><a href="#">Espace client</a></li>
+                        <li><a href="#">Devenir partenaire</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul style="color: #d1d5db;">
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary-green);"></i>contact@bridgincorp.com</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary-green);"></i>+237 677 11 47 58</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary-green);"></i>Douala, Cameroun</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary-green);"></i>Yaoundé, Cameroun</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 BRIDG'IN SOLUTIONS. Tous droits réservés.</p>
+                <div class="footer-bottom-links">
+                    <a href="mentions-legales.html">Mentions légales</a>
+                    <a href="politique-confidentialite.html">Politique de confidentialité</a>
+                    <a href="plan-site.html">Plan du site</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Barre d'aide flottante -->
+    <div class="help-bar">
+        <button class="help-button">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="help-options">
+            <div class="help-option" data-help="chat">
+                <i class="fas fa-comment"></i>
+                <span>Chat en direct</span>
+            </div>
+            <div class="help-option" data-help="call">
+                <i class="fas fa-phone"></i>
+                <span>Être rappelé</span>
+            </div>
+            <div class="help-option" data-help="whatsapp">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
